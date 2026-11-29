@@ -1,16 +1,39 @@
 # Testing cloudcomply Against Real AWS
 
-A repeatable plan for connecting cloudcomply to a real AWS environment and
-smoke-testing each build before you ship it. Pairs with [README.md](README.md)
-(install/build) and the [command reference](https://willj4945.github.io/cloudcomply/usage/cli/) (command reference).
+This document has two parts:
 
-Since [f355469](../../commit/f355469), live mode is the **default** —
-`cloudcomply` and `cloudcomply report nist` both call Security Hub and
-Organizations unless you pass `--demo`. This doc covers the live path.
+- **[Part 1 — Prove it works](#part-1--prove-it-works)**: for anyone
+  evaluating cloudcomply. Stand up a near-$0 sandbox AWS Organization,
+  plant misconfigurations you know about, and show that cloudcomply reports
+  them — then independently recount the results from raw Security Hub data
+  and show they match.
+- **[Part 2 — Release smoke test](#part-2--release-smoke-test)**: the
+  maintainer checklist run before shipping each build.
+
+Pairs with [README.md](README.md) (install/build) and the
+[command reference](https://willj4945.github.io/cloudcomply/usage/cli/).
 
 ---
 
-## 1. What "connecting" actually means
+# Part 1 — Prove it works
+
+The adopter walkthrough lives on the docs site:
+**[Prove it works in a sandbox org](https://willj4945.github.io/cloudcomply/getting-started/prove-it-works/)**
+(source: [docs/getting-started/prove-it-works.md](docs/getting-started/prove-it-works.md)).
+It stands up a near-$0 AWS Organization, plants known misconfigurations, and
+checks cloudcomply's results against an independent recount from raw
+Security Hub findings. The sandbox it builds also works for Part 2.
+
+---
+
+# Part 2 — Release smoke test
+
+A repeatable checklist for smoke-testing each build against real AWS before
+shipping it. Since [f355469](../../commit/f355469), live mode is the
+**default**: `cloudcomply` and `cloudcomply report nist` both call Security
+Hub and Organizations unless you pass `--demo`.
+
+## 2.1 What "connecting" actually means
 
 There's no config file or connection string. `internal/awsclient.New()` calls
 `config.LoadDefaultConfig(ctx)`, so cloudcomply picks up whatever credentials
@@ -33,7 +56,7 @@ level first.
 
 ---
 
-## 2. One-time test environment setup
+## 2.2 One-time test environment setup
 
 **A standalone AWS account (no Organization) now works** — cloudcomply
 detects `AWSOrganizationsNotInUseException` from `DescribeOrganization` and
@@ -75,7 +98,7 @@ org will generate real ones within a few hours of enabling Security Hub.
 
 ---
 
-## 3. Build
+## 2.3 Build
 
 ```bash
 go build -ldflags="-s -w" -o cloudcomply .
@@ -89,10 +112,10 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o cloudcomply-l
 
 ---
 
-## 4. Release smoke test checklist
+## 2.4 Release smoke test checklist
 
 Run this top-to-bottom before shipping a build. Sections A-B need no AWS
-access; C onward need the test account(s)/org from step 2. Section D only
+access; C onward need the test account(s)/org from 2.2 (or the Part 1 sandbox). Section D only
 needs a single account — start there if org access isn't available yet.
 
 ### A. Unit tests (no AWS needed)
@@ -191,7 +214,7 @@ Organization (or use an org member account without org-level permissions).
 
 ---
 
-## 5. Keeping tests repeatable across builds
+## 2.5 Keeping tests repeatable across builds
 
 A live AWS org's actual security posture drifts on its own (someone opens a
 port, a finding gets remediated), which makes build-to-build diffs noisy. To
@@ -207,7 +230,7 @@ tell "the tool changed" apart from "the environment changed":
 
 ---
 
-## Quick reference
+## 2.6 Quick reference
 
 ```bash
 aws sts get-caller-identity                              # confirm identity first
