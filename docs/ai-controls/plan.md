@@ -9,8 +9,9 @@ NIST AI RMF 1.0, and the OWASP LLM Top 10.
 > implement all three controls in one pass.
 
 > **Status:** Phase 0 complete — see [phase0-recon.md](phase0-recon.md). Phase 1a merged;
-> Phase 1b implemented (in review). D1–D3 decided; D4–D6 open — see
-> [Open decisions](#open-decisions). Next up: Phase 2 (AU-12), blocked on D4 for checks 01/02.
+> Phase 1b implemented (in review). D1–D3 decided; D4–D7 open — see
+> [Open decisions](#open-decisions). D7 (build vs. consume Prowler) should be settled before
+> Phase 2 — see [prowler-comparison.md](prowler-comparison.md). Next up: Phase 2 (AU-12), blocked on D4 for checks 01/02.
 
 ---
 
@@ -355,7 +356,7 @@ access-denied case.
 ## Open decisions
 
 Owner decisions surfaced by Phase 0. Options are listed with the recon's recommendation where it
-made one. Record each choice under [Decided](#decided) when made. **D1–D3 are decided; D4–D6 are
+made one. Record each choice under [Decided](#decided) when made. **D1–D3 are decided; D4–D7 are
 still open.**
 
 | # | Decision | Options | Recon recommendation | Blocks |
@@ -363,6 +364,10 @@ still open.**
 | D1 | **IL-conditional pass criteria** | (a) evaluate against a target IL chosen at run time; (b) emit one result per IL threshold | — | 1a, AI-AU-12-03/04 |
 | D2 | **Assessor role** in member accounts | (a) dedicated read-only role deployed via StackSets; (b) reuse `OrganizationAccountAccessRole` | (a) — (b) is admin-equivalent and undercuts the least-privilege credibility goal | 1b |
 | D3 | **Region scope** | (a) discover enabled regions (`account:ListRegions` / `ec2:DescribeRegions`); (b) `--regions` flag; (c) both, flag overrides | — | 1b |
+| D4 | **Bedrock not-applicable detection** | (a) CloudWatch `AWS/Bedrock` `Invocations` metric per region (needs `cloudwatch:GetMetricStatistics`); (b) explicit scope flag | (a), with (b) as override | AI-AU-12-01/02 |
+| D5 | **Retention minimum source** for AI-AU-12-04 | Name the authority (e.g. DoD SRG, OMB M-21-31) | — | AI-AU-12-04 |
+| D6 | **TUI placement** of AI workload results | (a) merge into existing per-control rows; (b) new "source" filter tab (`ALL / Security Hub / AI Workloads`); (c) new view | (b) — keeps AI findings visible, matches existing filter UX | 3 |
+| D7 | **Build vs. consume Prowler** for AI checks ([comparison](prowler-comparison.md)) | (a) build all plan checks natively; (b) drop native AI checks, import Prowler only; (c) hybrid: native only where stricter (IL-dependent) or Prowler has a gap, plus `import prowler` (OCSF) for the rest | (c) | 2, 3 |
 
 ### Decided
 
@@ -383,9 +388,6 @@ still open.**
 - **D3 → (c) both** *(2026-11-16)*. Default: discover enabled regions per account. `--regions`
   overrides with one region or a comma-separated list (e.g. `--regions us-east-1` or
   `--regions us-east-1,us-gov-west-1`).
-| D4 | **Bedrock not-applicable detection** | (a) CloudWatch `AWS/Bedrock` `Invocations` metric per region (needs `cloudwatch:GetMetricStatistics`); (b) explicit scope flag | (a), with (b) as override | AI-AU-12-01/02 |
-| D5 | **Retention minimum source** for AI-AU-12-04 | Name the authority (e.g. DoD SRG, OMB M-21-31) | — | AI-AU-12-04 |
-| D6 | **TUI placement** of AI workload results | (a) merge into existing per-control rows; (b) new "source" filter tab (`ALL / Security Hub / AI Workloads`); (c) new view | (b) — keeps AI findings visible, matches existing filter UX | 3 |
 
 ---
 
