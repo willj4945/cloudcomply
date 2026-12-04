@@ -1,8 +1,9 @@
 # IAM privilege-escalation path finder — plan
 
-> **Status:** Phase 0a done (account-scoped collectors in `Scan`). Phase 0b (wiring `Scan` into
-> `cmd/fetch.go`) is shared with AI-controls Phase 2 — whichever ships first lands it. Next up:
-> Phase 1 (`internal/iampath`, pure engine). Internal planning doc; excluded from the docs site.
+> **Status:** Phases 0a and 1 done: account-scoped collectors in `Scan`, and the pure
+> `internal/iampath` engine. Phase 0b (wiring `Scan` into `cmd/fetch.go`) is shared with AI-controls
+> Phase 2, and whichever ships first lands it. Next up: Phase 2 (IAM collector), which needs 0b.
+> Internal planning doc; excluded from the docs site.
 >
 > Work phase by phase and record phase completion and decisions here as they happen.
 
@@ -12,7 +13,7 @@
 |---|---|---|
 | 0a | Account-scoped collectors (`Scope`/`Scoped` in `internal/awsclient/scan.go`) | ✅ done |
 | 0b | `Scan` wired into fetch with its own budget, `--regions` / `--assume-role-name` | not started (shared with AI Phase 2) |
-| 1 | `internal/iampath` engine + demo snapshot | not started |
+| 1 | `internal/iampath` engine + demo snapshot | ✅ done (17 techniques, 97% coverage, see "Phase 1 notes") |
 | 2 | IAM collector, crosswalk, assessor role, permissions docs | not started (needs 0b, 1) |
 | 3 | `cloudcomply iam paths` + versioned JSON | not started (needs 2) |
 | 4 | TUI view | blocked on finding detail pane (roadmap #2 / AI Phase 3) |
@@ -25,6 +26,60 @@
 - **v1 scope** *(2026-12-04)*: per-account, policy-aware (explicit Deny + permission boundaries).
   Cross-account trust, SCPs/RCPs, resource policies deferred to v2.
 - **Demo data** *(2026-12-04)*: yes — a fixture IAM snapshot used by `--demo` and tests.
+- **Engine semantics** *(2026-12-04, Phase 1)*. Where IAM can't be decided from configuration
+  alone, the engine errs toward reporting a path, never toward hiding one:
+  - **Conditions are not evaluated.**
+    - An Allow that depends on a condition (or on a policy variable other than `${aws:username}`)
+      yields `conditional`.
+    - A conditional Deny caps a decision at `conditional`.
+    - A path's confidence is the lowest of its steps' confidences.
+    - When a path that doesn't depend on conditions exists, it is reported, even if a conditional
+      one is shorter.
+  - **Admin-equivalent** means `Action: "*"` on `"*"`. The engine checks a synthetic action plus
+    `iam:AttachRolePolicy`, `iam:CreateUser` and `sts:AssumeRole`.
+    - `iam:*` alone is not admin-equivalent. It shows up as a one-step grant path instead.
+    - PowerUserAccess-style `NotAction` policies are not admin-equivalent either.
+  - **Grants need the target's boundary to allow admin.** Attaching AdministratorAccess to a
+    principal whose permissions boundary blocks admin is not reported, unless the actor can also
+    delete that boundary.
+  - **Resources the attacker names itself** (a new function, stack or instance) are evaluated as
+    `AnyResource`. Any satisfiable Allow matches, and only a Deny on `*` blocks.
+  - **Same-account trust policies that name the actor's ARN** need no identity-side
+    `sts:AssumeRole`. Rewriting a trust policy (`iam:UpdateAssumeRolePolicy`) is therefore enough on
+    its own, unless the actor's policies explicitly deny `sts:AssumeRole`.
+  - **Unresolvable references produce a warning.**
+    - A missing attached policy is treated as granting nothing.
+    - A missing boundary is ignored rather than treated as deny-all.
+
+## Phase 1 notes
+
+Phase 1 delivered `internal/iampath`, a standard-library-only package. Its files:
+
+| File | Contents |
+|---|---|
+| `policy.go` | parser for every Statement, Action and Principal shape |
+| `match.go` | allocation-free glob matching, `${aws:username}` |
+| `eval.go` | the decision logic and admin probe |
+| `snapshot.go` | the input model and the resolved index |
+| `techniques.go` | the catalog, and the grant and become evaluators |
+| `graph.go` | uniform-cost search; a modify-then-assume edge costs 2 |
+| `demo.go` | demo snapshot |
+
+Demo results are pinned in `testdata/demo_paths.golden.json`:
+- 5 paths that don't depend on a condition, and 1 conditional path (`audit-reader`).
+- `data-scientist` is blocked by her boundary.
+- `support-role` is reported as a source in its own right.
+
+Performance (`bench_test.go`, synthetic account): about 75 ms for 1,000 roles and about 1.8 s for 5,000. The cost is quadratic in the number of principals. Target-independent checks are cached per actor.
+
+Known simplifications to document in Phase 2's `docs/usage/iam-paths.md`:
+- No SCPs/RCPs.
+- No session policies.
+- No resource policies other than role trust.
+- No `lambda:UpdateFunctionCode` on existing functions, and no other "take over an existing resource" techniques. The IAM snapshot has no compute inventory.
+- The two-access-key limit is ignored.
+- `PASSROLE-EC2` assumes an instance profile exists for the role.
+- Group membership is only considered when the group is admin-equivalent. Joining a group that enables a further step is not modelled.
 
 ## Context
 Goal: cloudcomply finds IAM principals that can escalate their own privileges, shows the path they would take, and lets reviewers audit those paths. Examples: a user who can call `iam:CreatePolicyVersion` on a policy attached to themselves, or a role that holds `iam:PassRole` plus `lambda:CreateFunction` and can reach an admin role.
