@@ -8,7 +8,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/credentials v1.21.4
 	github.com/aws/aws-sdk-go-v2/service/account v1.42.14
 	github.com/aws/aws-sdk-go-v2/service/organizations v1.63.3
-	github.com/aws/aws-sdk-go-v2/service/securityhub v1.88.1
+	github.com/aws/aws-sdk-go-v2/service/securityhub v1.88.3
 	github.com/aws/aws-sdk-go-v2/service/sts v1.53.1
 	github.com/aws/smithy-go v1.28.13
 	github.com/charmbracelet/bubbles v1.0.0
