@@ -63,7 +63,7 @@ type Finding struct {
 
 ### Demo mode
 
-`demoFindings()` in `main.go` generates ~27 realistic findings across 6 control families. The compliance score is calculated from this data (currently ~41%, intentionally low for demo realism). When adding live AWS integration, introduce a `--demo` flag rather than removing the fake data path.
+`nist.DemoFindings()` in `internal/nist/demo.go` generates ~27 realistic findings across 6 control families. The compliance score is calculated from this data (currently ~41%, intentionally low for demo realism). When adding live AWS integration, introduce a `--demo` flag rather than removing the fake data path.
 
 ### Documentation
 
@@ -103,12 +103,15 @@ go mod tidy
 - [x] Realistic fake data generator (`demoFindings`)
 - [x] `.gitignore` covering binaries, credentials, reports, and local Claude settings
 - [x] README with CloudShell quick start, IAM policy, keybindings, and status table
+- [x] Cobra CLI (`cmd/`): `cloudcomply` launches the TUI, `report nist --format table|json` for headless, persistent `--demo`
+- [x] Live Security Hub + Organizations fetch (`internal/awsclient`)
+- [x] Native-check foundation: `CheckResult`/`RollUp`, crosswalk, cross-account `Scan` engine with region- and account-scoped collectors (not yet wired into `cmd/fetch.go`)
 
 ## What's Next (Planned Order)
 
-1. **Cobra CLI structure** — `cmd/` package, `cloudcomply` launches TUI, subcommands for headless mode
+1. ~~**Cobra CLI structure**~~ (done) — `cmd/` package, `cloudcomply` launches TUI, subcommands for headless mode
 2. **Finding detail pane** — press Enter on a table row to open a viewport showing full control description + RMF mapping + remediation guidance
-3. **Live Security Hub integration** — `internal/awsclient/` package, `GetFindings` with NIST standard filter + org scope, async tea.Cmd pattern
+3. ~~**Live Security Hub integration**~~ (done) — `internal/awsclient/` package, `GetFindings` with NIST standard filter + org scope, async tea.Cmd pattern
 4. **Threat modeling wizard** — `huh` forms, STRIDE categories, Markdown output
 5. **Report export** — `--format markdown|json|html`, output suitable for ATO evidence packages
 6. **Stabilize headless JSON output** — lock the `report nist --format json` schema before anything automated depends on it; this becomes an on-disk contract once item 8 lands, not just a CLI convenience
@@ -119,6 +122,10 @@ go mod tidy
 ### AI workload controls (separate track)
 
 Plan for native AU-12 / SC-7 / AC-6 checks on Bedrock and SageMaker, mapped to NIST 800-53, DoD SRG, NIST AI RMF and OWASP LLM Top 10: [docs/ai-controls/plan.md](docs/ai-controls/plan.md). Read it — and its Phase 0 recon report — before starting that work. Work it phase by phase; check its **Open decisions** table before starting a blocked phase, and record decisions and phase completion in the plan as they happen.
+
+### IAM privilege-escalation path finder (separate track)
+
+Per-account IAM escalation-path analysis (pure `internal/iampath` engine, `cloudcomply iam paths`, AC-6 results in `report nist`): [docs/iam-escalation/plan.md](docs/iam-escalation/plan.md). Same rules as the AI track — work it phase by phase and record decisions and phase completion in the plan. Its Phase 0b (wiring `Scan` into `cmd/fetch.go`) is shared with AI Phase 2; do it once.
 
 ## IAM Requirements (for live mode)
 
