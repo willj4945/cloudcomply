@@ -37,7 +37,7 @@ const (
 	TechLoginProfile        = "IAM-LOGIN-PROFILE"
 )
 
-const passRoleRemediation = "Scope iam:PassRole to the specific roles this principal must pass, add an iam:PassedToService condition, and don't let it create compute in a service whose execution roles are more privileged than itself."
+const computeRoleRemediation = "Scope iam:PassRole to the specific roles this principal must pass, add an iam:PassedToService condition, and don't let it create compute in a service whose execution roles are more privileged than itself."
 
 var grantRemediation = "Remove the IAM write action from this principal, or scope its Resource so it cannot target itself or principals it can act as; enforce a permissions boundary that denies IAM policy changes."
 
@@ -63,19 +63,19 @@ var catalog = []Technique{
 	{TechLoginProfile, "Set another user's console password", KindBecome,
 		"Creates or resets the target user's console password and signs in as them.", "Restrict iam:CreateLoginProfile and iam:UpdateLoginProfile to administrators."},
 	{"PASSROLE-LAMBDA", "Pass a role to a new Lambda function", KindBecome,
-		"Creates a Lambda function with the target role and runs it.", passRoleRemediation},
+		"Creates a Lambda function with the target role and runs it.", computeRoleRemediation},
 	{"PASSROLE-EC2", "Pass a role to a new EC2 instance", KindBecome,
-		"Launches an instance with the target role's instance profile and reads its credentials.", passRoleRemediation},
+		"Launches an instance with the target role's instance profile and reads its credentials.", computeRoleRemediation},
 	{"PASSROLE-CLOUDFORMATION", "Pass a role to a new CloudFormation stack", KindBecome,
-		"Creates a stack that runs as the target role and provisions anything it allows.", passRoleRemediation},
+		"Creates a stack that runs as the target role and provisions anything it allows.", computeRoleRemediation},
 	{"PASSROLE-GLUE", "Pass a role to a Glue job or dev endpoint", KindBecome,
-		"Runs Glue code as the target role.", passRoleRemediation},
+		"Runs Glue code as the target role.", computeRoleRemediation},
 	{"PASSROLE-CODEBUILD", "Pass a role to a new CodeBuild project", KindBecome,
-		"Runs a build as the target role.", passRoleRemediation},
+		"Runs a build as the target role.", computeRoleRemediation},
 	{"PASSROLE-SAGEMAKER", "Pass a role to a SageMaker notebook", KindBecome,
-		"Creates a notebook instance with the target role and opens it.", passRoleRemediation},
+		"Creates a notebook instance with the target role and opens it.", computeRoleRemediation},
 	{"PASSROLE-ECS", "Pass a role to an ECS task", KindBecome,
-		"Runs an ECS task with the target role as its task role.", passRoleRemediation},
+		"Runs an ECS task with the target role as its task role.", computeRoleRemediation},
 }
 
 // Catalog returns every technique the engine evaluates.

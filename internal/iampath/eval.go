@@ -18,9 +18,10 @@ func (d Decision) String() string {
 		return "allow"
 	case Conditional:
 		return "conditional"
-	default:
+	case Deny:
 		return "deny"
 	}
+	return "deny"
 }
 
 func (d Decision) MarshalText() ([]byte, error) { return []byte(d.String()), nil }

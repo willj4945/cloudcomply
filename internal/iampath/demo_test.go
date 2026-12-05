@@ -19,7 +19,7 @@ func TestDemoSnapshot_Golden(t *testing.T) {
 	got = append(got, '\n')
 	golden := filepath.Join("testdata", "demo_paths.golden.json")
 	if *update {
-		if err := os.WriteFile(golden, got, 0o644); err != nil {
+		if err = os.WriteFile(golden, got, 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}

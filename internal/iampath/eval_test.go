@@ -136,7 +136,10 @@ func TestAdminDecision(t *testing.T) {
 
 func TestDecisionText(t *testing.T) {
 	for _, d := range []Decision{Deny, Conditional, Allow} {
-		b, _ := d.MarshalText()
+		b, err := d.MarshalText()
+		if err != nil {
+			t.Fatal(err)
+		}
 		var back Decision
 		if err := back.UnmarshalText(b); err != nil || back != d {
 			t.Errorf("round trip %v -> %s -> %v, %v", d, b, back, err)
