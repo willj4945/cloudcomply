@@ -132,6 +132,10 @@ As built (`internal/awsclient/scan.go`, `errors.go`; `deploy/`):
   call into results with `ResultsForError`, which uses `ClassifyError`: access denied → `ERROR`
   naming `Service:Operation`; no DNS record for the regional endpoint → `NOT_APPLICABLE`; anything
   else → `ERROR`. Results get controls and IL from the crosswalk.
+- A collector for a global service (IAM, e.g. Phase 5's AC-6 checks) also implements
+  `Scoped` and returns `ScopeAccount`. It then runs once per account, against the caller's region
+  when the account has it enabled, rather than once per region. This was added by
+  [IAM escalation](../iam-escalation/plan.md) Phase 0a.
 - Test pattern: `scanDeps` function fakes for the fan-out, scrubbed JSON fixtures under
   `internal/awsclient/testdata/` decoded into SDK output types, `apiError(...)` building
   `smithy.OperationError{GenericAPIError}`. Tests run under `-race`.
