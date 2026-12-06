@@ -9,6 +9,7 @@ copyright: cloudcomply is released under the MIT License.
 # Internal design plans live in docs/ but are not part of the user-facing site.
 exclude_docs: |
   ai-controls/
+  iam-escalation/
   requirements.txt
 
 theme:

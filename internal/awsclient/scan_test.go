@@ -263,6 +263,73 @@ func TestScan_BoundsConcurrency(t *testing.T) {
 	}
 }
 
+type accountScoped struct{ fakeCollector }
+
+func (accountScoped) Scope() Scope { return ScopeAccount }
+
+func TestScan_AccountScopedCollectorRunsOncePerAccount(t *testing.T) {
+	withMappings(t, "AI-T-01", "IAM-T-01")
+	f := &fakeAWS{accounts: []string{"111111111111", "222222222222"}}
+	var mu sync.Mutex
+	calls := map[string][]string{}
+	global := accountScoped{fakeCollector{ids: []string{"IAM-T-01"}, collect: func(_ context.Context, tg Target) []nist.CheckResult {
+		mu.Lock()
+		calls[tg.Account] = append(calls[tg.Account], tg.Config.AppID+"@"+tg.Config.Region)
+		mu.Unlock()
+		return ResultsForStatus([]string{"IAM-T-01"}, Target{Account: tg.Account}, nist.StatusPassed, "")
+	}}}
+
+	got, err := scan(context.Background(), f.deps(), []Collector{passing("AI-T-01"), global}, ScanOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The base region (us-gov-west-1) is preferred over the lower-sorting
+	// us-gov-east-1, and member accounts still get assumed credentials.
+	want := map[string][]string{
+		"111111111111": {"@us-gov-west-1"},
+		"222222222222": {"222222222222@us-gov-west-1"},
+	}
+	if fmt.Sprint(calls) != fmt.Sprint(want) {
+		t.Errorf("account-scoped calls = %v, want %v", calls, want)
+	}
+	if len(got) != 6 {
+		t.Errorf("got %d results, want 4 regional + 2 account-scoped: %v", len(got), targetsSeen(got))
+	}
+}
+
+func TestScan_AccountScopedFallsBackToLowestRegion(t *testing.T) {
+	withMappings(t, "IAM-T-01")
+	f := &fakeAWS{}
+	var region string
+	global := accountScoped{fakeCollector{ids: []string{"IAM-T-01"}, collect: func(_ context.Context, tg Target) []nist.CheckResult {
+		region = tg.Region
+		return nil
+	}}}
+	if _, err := scan(context.Background(), f.deps(), []Collector{global}, ScanOptions{Regions: []string{"us-gov-east-1", "us-east-1"}}); err != nil {
+		t.Fatal(err)
+	}
+	if region != "us-east-1" {
+		t.Errorf("account-scoped region = %q, want us-east-1 when the base region isn't enabled", region)
+	}
+}
+
+func TestScan_AccountScopedUnreachableAccountIsError(t *testing.T) {
+	withMappings(t, "IAM-T-01")
+	f := &fakeAWS{
+		accounts:  []string{"111111111111", "222222222222"},
+		assumeErr: map[string]error{"222222222222": errors.New("AccessDenied")},
+	}
+	global := accountScoped{passing("IAM-T-01")}
+	got, err := scan(context.Background(), f.deps(), []Collector{global}, ScanOptions{Regions: []string{"us-gov-west-1"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"111111111111/us-gov-west-1/PASSED", "222222222222//ERROR"}
+	if fmt.Sprint(targetsSeen(got)) != fmt.Sprint(want) {
+		t.Errorf("results = %v, want %v", targetsSeen(got), want)
+	}
+}
+
 func TestScan_EachCollectCallIsTimeBounded(t *testing.T) {
 	withMappings(t, "AI-T-01")
 	f := &fakeAWS{}
