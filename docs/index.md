@@ -66,4 +66,4 @@ cloudcomply report nist --format json  # for automation
 cloudcomply does **not** run its own configuration checks yet. Its results are only as complete as the Security Hub NIST 800-53 standard in your account. See [How findings are scored](concepts/scoring.md).
 
 !!! info "Project status"
-    cloudcomply is early-stage (pre-1.0). The live Security Hub integration, the dashboard and the headless report work today. The DoD SRG Impact Level mapping is complete for demo data but is a placeholder (`IL2`) for live findings. See the [roadmap](project/roadmap.md).
+    cloudcomply is early-stage (pre-1.0). The live Security Hub integration, the dashboard and the headless report work today. The DoD SRG Impact Level mapping is complete for demo data but isn't built for live findings yet, so live output reports no Impact Level (`null`) rather than guessing one. See the [roadmap](project/roadmap.md).

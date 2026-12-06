@@ -51,9 +51,13 @@ type model struct {
 	accountCount    int
 	isOrgMode       bool
 	complianceScore int
-	selected        int
-	menuItems       []string
-	message         string
+	// ilMapped is false when no finding carries an impact level (live
+	// Security Hub data today); IL filters and the IL5 score are hidden
+	// rather than shown over data that has no IL scoping at all.
+	ilMapped  bool
+	selected  int
+	menuItems []string
+	message   string
 
 	// findings browser
 	findings      []nist.Finding
@@ -114,6 +118,10 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.accountCount = msg.org.AccountCount
 		m.isOrgMode = msg.org.IsOrgMode
 		m.complianceScore = nist.ComplianceScore(m.findings)
+		m.ilMapped = nist.AnyImpactLevelMapped(m.findings)
+		if !m.ilMapped {
+			m.impactIdx, m.impactFilter = 0, "ALL"
+		}
 		m.findingsTable = buildTable(m.findings, m.familyFilter, m.impactFilter)
 		return m, nil
 	case spinner.TickMsg:
@@ -202,14 +210,14 @@ func (m model) updateFindings(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 			return m, nil
 		case "[":
-			if m.impactIdx > 0 {
+			if m.ilMapped && m.impactIdx > 0 {
 				m.impactIdx--
 				m.impactFilter = m.impactLevels[m.impactIdx]
 				m.findingsTable = buildTable(m.findings, m.familyFilter, m.impactFilter)
 			}
 			return m, nil
 		case "]":
-			if m.impactIdx < len(m.impactLevels)-1 {
+			if m.ilMapped && m.impactIdx < len(m.impactLevels)-1 {
 				m.impactIdx++
 				m.impactFilter = m.impactLevels[m.impactIdx]
 				m.findingsTable = buildTable(m.findings, m.familyFilter, m.impactFilter)

@@ -204,10 +204,10 @@ Organization (or use an org member account without org-level permissions).
 
 ### G. Known rough edges (not bugs to chase, just don't be surprised)
 
-- `MinImpactLevel` is hardcoded to `IL2` for **every** live finding
-  (`findings.go` TODO — the real NIST→DoD SRG crosswalk isn't built yet).
-  Impact-level filtering in the TUI will look correct structurally but isn't
-  meaningful against live data until that lands.
+- `MinImpactLevel` is unmapped for **every** live finding (`findings.go`
+  TODO — the real NIST→DoD SRG crosswalk isn't built yet). Expect `null` in
+  JSON, `-` in the table, a hidden IL filter in the TUI and "not mapped for
+  live data" in place of the IL5 score.
 - The dashboard's "Run Full NIST Compliance Scan" menu item re-runs the
   fetch (spinner, then refreshed results) — confirm it in both live and
   demo mode.

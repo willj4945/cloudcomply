@@ -94,8 +94,8 @@ func TestRollUp_MinImpactLevel(t *testing.T) {
 	if got["AC-6"].MinImpactLevel != IL4 {
 		t.Errorf("AC-6 MinImpactLevel = %v, want IL4 (lowest of contributing checks)", got["AC-6"].MinImpactLevel)
 	}
-	if got["CM-5"].MinImpactLevel != IL2 {
-		t.Errorf("CM-5 MinImpactLevel = %v, want IL2 fallback", got["CM-5"].MinImpactLevel)
+	if got["CM-5"].MinImpactLevel != "" {
+		t.Errorf("CM-5 MinImpactLevel = %v, want unmapped (no placeholder)", got["CM-5"].MinImpactLevel)
 	}
 }
 

@@ -51,10 +51,6 @@ func RollUp(results []CheckResult) []Finding {
 		if a.status == StatusFailed || a.status == StatusError {
 			rmfStep = "Assess"
 		}
-		minIL := a.minIL
-		if minIL == "" {
-			minIL = IL2
-		}
 		out = append(out, Finding{
 			ControlID:        a.controlID,
 			Title:            a.title,
@@ -63,7 +59,7 @@ func RollUp(results []CheckResult) []Finding {
 			Severity:         a.severity,
 			AccountsAffected: len(a.accounts),
 			RMFStep:          rmfStep,
-			MinImpactLevel:   minIL,
+			MinImpactLevel:   a.minIL,
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ControlID < out[j].ControlID })

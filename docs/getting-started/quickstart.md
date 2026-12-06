@@ -40,7 +40,7 @@ A spinner appears while cloudcomply pages through Security Hub. Large organizati
 - **Organization**: your AWS Organization ID (`o-…`). Organizations has no display name, so this is the ID.
 - **Accounts in Org**: from `organizations:ListAccounts`.
 - **NIST 800-53**: percentage of scorable controls that pass (see [scoring](../concepts/scoring.md)).
-- **DoD SRG (IL5 Mission Owner)**: the same score limited to controls in scope at IL5.
+- **DoD SRG (IL5 Mission Owner)**: shows *not mapped for live data*. Live findings don't carry DoD SRG Impact Levels yet (see [Impact Levels](../concepts/impact-levels.md#current-limitation)); `--demo` shows what this score will look like.
 
 If the credentials aren't part of an AWS Organization, cloudcomply switches to **single-account mode** on its own and scores just that account.
 

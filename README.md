@@ -23,7 +23,7 @@ cloudcomply aggregates the NIST 800-53 findings AWS Security Hub already evaluat
 
 - **Org-wide NIST 800-53 score**: one row per control across every account, with status, severity and number of accounts affected
 - **Honest statuses**: `PASSED`, `FAILED`, `ERROR` (Security Hub couldn't evaluate the check) and `NOT_APPLICABLE`. Errors count against the score, so permission gaps can't inflate it.
-- **Interactive dashboard**: keyboard-only TUI with family (AC, AU, CM, IA, SC, SI) and Impact Level (IL2/4/5/6) filters
+- **Interactive dashboard**: keyboard-only TUI with family (AC, AU, CM, IA, SC, SI) and Impact Level (IL2/4/5/6) filters (Impact Levels are demo-only until the live crosswalk ships)
 - **Headless reports**: `report nist --format json` with a stable schema for `jq`, CI gates and evidence trails
 - **Single-account fallback**: works in a standalone account while org-wide access is still pending
 - **Demo mode**: `--demo` runs everything offline with realistic sample data
@@ -84,7 +84,7 @@ For other platforms, signature verification and shell completion, see **[Install
 }
 ```
 
-For cross-account checks, deploy the read-only `cloudcomply-assessor` role to member accounts and grant the caller `sts:AssumeRole` on it. The template, StackSet commands and caller policy are in [deploy/README.md](deploy/README.md).
+That's the complete policy for this release: everything comes from Security Hub in the account you run from, so there's nothing to deploy to member accounts. Upcoming native checks will add a read-only `cloudcomply-assessor` role in each member account; no released command uses it yet, so you can skip it for now. Its template is in [deploy/README.md](deploy/README.md) if you want to review or stage it early.
 
 See [IAM permissions](https://willj4945.github.io/cloudcomply/aws/permissions/) for the reason behind each action and for the managed-policy alternative.
 
@@ -125,7 +125,7 @@ cloudcomply is **pre-1.0**. These parts work today:
 | Live Security Hub + Organizations integration | ✅ |
 | Headless `report nist --format table\|json` | ✅ |
 | Demo mode | ✅ |
-| NIST → DoD SRG Impact Level crosswalk for live data | 🔲 Planned (live findings currently report `IL2`) |
+| NIST → DoD SRG Impact Level crosswalk for live data | 🔲 Planned (live findings report no Impact Level until then) |
 | Finding detail pane, Markdown/HTML export | 🔲 Planned |
 | Scheduled runs, S3 history and drift detection | 🔲 Planned |
 | Native Bedrock / SageMaker AI workload checks | 🔲 Planned |

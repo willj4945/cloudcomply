@@ -118,8 +118,8 @@ func toCheckResult(f types.AwsSecurityFinding) (nist.CheckResult, bool) {
 		Account:  aws.ToString(f.AwsAccountId),
 		Region:   aws.ToString(f.Region),
 		Detail:   sanitizeText(statusReasonDetail(f.Compliance)),
-		// MinImpactLevel left empty: AWS has no concept of DoD SRG impact
-		// levels, so RollUp applies its IL2 placeholder. TODO(nistmap).
+		// MinImpactLevel left empty (unmapped): AWS has no concept of DoD
+		// SRG impact levels. TODO(nistmap).
 	}, true
 }
 

@@ -13,14 +13,14 @@ Check current provisional authorizations for each AWS service and region with yo
 
 ## How cloudcomply uses ILs
 
-Each finding has a `min_impact_level`: the **lowest** IL at which the control is required. Levels stack, so a control required at IL2 is also in scope at IL4, IL5 and IL6.
+Each finding has a `min_impact_level`: the **lowest** IL at which the control is required, or `null` when the control isn't mapped. Levels stack, so a control required at IL2 is also in scope at IL4, IL5 and IL6.
 
 - The **findings browser** IL filter (`[` / `]`) shows every control required at or below the selected level.
 - The **dashboard** shows an IL5-scoped readiness score next to the overall NIST score.
 
 ## Current limitation
 
-!!! warning "Live data is always IL2 today"
-    AWS Security Hub has no concept of DoD Impact Levels, and the NIST → SRG crosswalk isn't built into cloudcomply yet. Until it is, every **live** finding reports `min_impact_level: IL2`, so the IL filter and IL5 score match the overall score.
+!!! warning "Live data isn't mapped to Impact Levels yet"
+    AWS Security Hub has no concept of DoD Impact Levels, and the NIST → SRG crosswalk isn't built into cloudcomply yet. Until it is, every **live** finding reports `min_impact_level: null` (`-` in table output). cloudcomply doesn't guess a level, so it won't put a control in or out of your ATO scope on made-up data. In live mode the TUI hides the IL filter and shows the IL5 score as *not mapped for live data*.
 
     Demo mode (`--demo`) shows what IL-scoped scoring will look like once the crosswalk ships. See the [roadmap](../project/roadmap.md).

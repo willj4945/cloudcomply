@@ -51,15 +51,18 @@ func (m model) dashboardView() string {
 	scoreStr := lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(scoreColor)).
 		Render(fmt.Sprintf("%d%% compliant", m.complianceScore))
 
-	il5Score := nist.ComplianceScoreForImpactLevel(m.findings, nist.IL5)
-	il5Color := "42" // green
-	if il5Score < 70 {
-		il5Color = "196" // red
-	} else if il5Score < 85 {
-		il5Color = "214" // orange
+	il5Str := helpStyle.Render("not mapped for live data")
+	if m.ilMapped {
+		il5Score := nist.ComplianceScoreForImpactLevel(m.findings, nist.IL5)
+		il5Color := "42" // green
+		if il5Score < 70 {
+			il5Color = "196" // red
+		} else if il5Score < 85 {
+			il5Color = "214" // orange
+		}
+		il5Str = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(il5Color)).
+			Render(fmt.Sprintf("%d%% ready", il5Score))
 	}
-	il5Str := lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(il5Color)).
-		Render(fmt.Sprintf("%d%% ready", il5Score))
 
 	orgLabel, accountsLabel := "Organization:", "Accounts in Org:"
 	if !m.isOrgMode {
@@ -122,9 +125,14 @@ func (m model) findingsView() string {
 
 	tabBar := "Family:       " + strings.Join(tabs, "")
 	ilTabBar := "Impact Level: " + strings.Join(ilTabs, "")
+	helpText := "↑/k ↓/j: scroll • ←/→ h/l: filter family • [/]: filter impact level • esc/q: back"
+	if !m.ilMapped {
+		ilTabBar = "Impact Level: " + helpStyle.Render("not mapped for live data yet")
+		helpText = "↑/k ↓/j: scroll • ←/→ h/l: filter family • esc/q: back"
+	}
 	stats := tallyLine(nist.Summarize(filterFindings(m.findings, m.familyFilter, m.impactFilter)))
 
-	help := helpStyle.Render("↑/k ↓/j: scroll • ←/→ h/l: filter family • [/]: filter impact level • esc/q: back")
+	help := helpStyle.Render(helpText)
 
 	return fmt.Sprintf("%s\n\n%s\n%s\n%s\n\n%s\n%s",
 		header,

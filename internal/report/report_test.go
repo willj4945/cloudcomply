@@ -49,3 +49,27 @@ func TestValidateFormat(t *testing.T) {
 		t.Error("ValidateFormat(\"xml\") = nil, want error")
 	}
 }
+
+func TestRenderNIST_UnmappedImpactLevel(t *testing.T) {
+	unmapped := []nist.Finding{{ControlID: "AC-2", Status: nist.StatusFailed}}
+
+	var js bytes.Buffer
+	if err := RenderNIST(&js, unmapped, "json"); err != nil {
+		t.Fatal(err)
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal(js.Bytes(), &rows); err != nil {
+		t.Fatal(err)
+	}
+	if v, ok := rows[0]["min_impact_level"]; !ok || v != nil {
+		t.Errorf("min_impact_level = %v (present=%v), want null", v, ok)
+	}
+
+	var tbl bytes.Buffer
+	if err := RenderNIST(&tbl, unmapped, "table"); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(tbl.String(), "IL2") || !strings.HasSuffix(strings.TrimSpace(tbl.String()), "-") {
+		t.Errorf("unmapped row should end in \"-\", got %q", tbl.String())
+	}
+}

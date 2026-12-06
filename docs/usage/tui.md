@@ -16,7 +16,7 @@ The landing screen shows:
 | Organization / Account | AWS Organization ID, or the account ID in single-account mode |
 | Accounts in Org / Accounts Scanned | `organizations:ListAccounts` count, or `1` in single-account mode |
 | NIST 800-53 | `PASSED` ÷ (`PASSED` + `FAILED` + `ERROR`) controls, colored green (≥ 85%), orange (70–84%) or red (< 70%). See [scoring](../concepts/scoring.md#5-score). |
-| DoD SRG (IL5 Mission Owner) | The same score limited to controls whose minimum Impact Level is IL5 or lower |
+| DoD SRG (IL5 Mission Owner) | The same score limited to controls whose minimum Impact Level is IL5 or lower. Shows *not mapped for live data* when no finding has an Impact Level (live mode today). |
 
 ### Main menu
 
@@ -47,7 +47,7 @@ A scrollable table with one row per NIST control:
 There are two independent filters. The tally above the table (passed, failed, and error / n/a counts when non-zero) updates as you change them:
 
 - **Family**: `ALL`, `AC`, `AU`, `CM`, `IA`, `SC`, `SI`
-- **Impact Level**: `ALL`, `IL2`, `IL4`, `IL5`, `IL6`. Choosing a level shows every control required *at or below* it, since levels stack.
+- **Impact Level**: `ALL`, `IL2`, `IL4`, `IL5`, `IL6`. Choosing a level shows every control required *at or below* it, since levels stack. With live data the filter is hidden, `[` / `]` do nothing and the Min IL column shows `—`, because live findings aren't mapped to Impact Levels yet ([why](../concepts/impact-levels.md#current-limitation)).
 
 ## Keybindings
 

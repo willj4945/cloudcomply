@@ -34,6 +34,13 @@ func statusLabel(s nist.FindingStatus) string {
 	return string(s)
 }
 
+func impactLabel(l nist.ImpactLevel) string {
+	if l == "" {
+		return "—"
+	}
+	return string(l)
+}
+
 func buildTable(findings []nist.Finding, familyFilter, impactFilter string) table.Model {
 	columns := []table.Column{
 		{Title: "Control", Width: 10},
@@ -54,7 +61,7 @@ func buildTable(findings []nist.Finding, familyFilter, impactFilter string) tabl
 			string(f.Severity),
 			fmt.Sprintf("%d", f.AccountsAffected),
 			f.RMFStep,
-			string(f.MinImpactLevel),
+			impactLabel(f.MinImpactLevel),
 		})
 	}
 

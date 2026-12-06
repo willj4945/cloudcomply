@@ -58,7 +58,7 @@ compliance % = floor( PASSED / (PASSED + FAILED + ERROR) × 100 )
 - `ERROR` controls **count against** the score. A check that couldn't run is not evidence of compliance, and leaving it out would let permission gaps inflate the score.
 - Every control counts the same. Severity and the number of affected accounts don't change the score; they're there for prioritizing.
 
-The **Impact Level score** uses the same formula, limited to controls whose `min_impact_level` is at or below the target level.
+The **Impact Level score** uses the same formula, limited to controls whose `min_impact_level` is at or below the target level. Controls with no Impact Level (`null`, which is every live finding today) are left out of it.
 
 Thresholds on the dashboard: **≥ 85%** green, **70–84%** orange, **< 70%** red. These colors are just a visual cue and don't come from any NIST or DoD source.
 

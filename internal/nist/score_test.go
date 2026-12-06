@@ -62,3 +62,25 @@ func TestComplianceScoreForImpactLevel(t *testing.T) {
 		t.Errorf("IL5 score = %d, want 50", got)
 	}
 }
+
+func TestComplianceScoreForImpactLevel_ExcludesUnmapped(t *testing.T) {
+	in := []Finding{
+		{Status: StatusPassed, MinImpactLevel: IL2},
+		{Status: StatusFailed},
+	}
+	if got := ComplianceScoreForImpactLevel(in, IL6); got != 100 {
+		t.Errorf("IL6 score = %d, want 100 (unmapped control is not in any IL scope)", got)
+	}
+}
+
+func TestAnyImpactLevelMapped(t *testing.T) {
+	if AnyImpactLevelMapped([]Finding{{}, {}}) {
+		t.Error("all-unmapped findings reported as mapped")
+	}
+	if !AnyImpactLevelMapped([]Finding{{}, {MinImpactLevel: IL4}}) {
+		t.Error("one mapped finding not detected")
+	}
+	if !AnyImpactLevelMapped(DemoFindings()) {
+		t.Error("demo findings should carry impact levels")
+	}
+}

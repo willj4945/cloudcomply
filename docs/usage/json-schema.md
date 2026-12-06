@@ -13,10 +13,10 @@
 | `severity` | string | `CRITICAL` \| `HIGH` \| `MEDIUM` \| `LOW` | For failing controls, the highest severity among failing findings; otherwise the severity of the first finding seen. `INFORMATIONAL` maps to `LOW`. |
 | `accounts_affected` | integer | `≥ 0` | Distinct AWS accounts with at least one failing finding for the control |
 | `rmf_step` | string | `Assess` \| `Monitor` \| `Implement` | Suggested NIST RMF step. Live data uses `Assess` (`FAILED`/`ERROR`) or `Monitor` (`PASSED`/`NOT_APPLICABLE`). |
-| `min_impact_level` | string | `IL2` \| `IL4` \| `IL5` \| `IL6` | Lowest DoD Cloud Computing SRG Impact Level requiring the control (see note) |
+| `min_impact_level` | string \| null | `IL2` \| `IL4` \| `IL5` \| `IL6` \| `null` | Lowest DoD Cloud Computing SRG Impact Level requiring the control. `null` when the control isn't mapped to an Impact Level (see note). |
 
-!!! warning "`min_impact_level` in live mode"
-    The NIST → DoD SRG crosswalk isn't built yet, so every **live** finding currently reports `IL2`. Demo data carries realistic values. Don't use this field from live output to decide scope until the [roadmap](../project/roadmap.md) item lands.
+!!! warning "`min_impact_level` is `null` in live mode"
+    AWS Security Hub has no concept of DoD Impact Levels and the NIST → DoD SRG crosswalk isn't built yet, so every **live** finding reports `"min_impact_level": null`. Demo data carries realistic values. When the [roadmap](../project/roadmap.md) item lands, live findings gain real values in the same field. Treat `null` as "not mapped", never as "not required".
 
 ## Stability
 
@@ -45,7 +45,7 @@ The output is an empty array (`[]`), not `null`, when Security Hub returns no NI
       "severity":          { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
       "accounts_affected": { "type": "integer", "minimum": 0 },
       "rmf_step":          { "type": "string" },
-      "min_impact_level":  { "enum": ["IL2", "IL4", "IL5", "IL6"] }
+      "min_impact_level":  { "enum": ["IL2", "IL4", "IL5", "IL6", null] }
     }
   }
 }
@@ -71,6 +71,10 @@ cloudcomply report nist --format json \
 # Per-family pass rate
 cloudcomply report nist --format json \
   | jq 'group_by(.family) | map({family: .[0].family, passed: map(select(.status=="PASSED"))|length, scorable: map(select(.status!="NOT_APPLICABLE"))|length})'
+
+# Controls in scope for an IL5 Mission Owner (unmapped controls are excluded)
+cloudcomply report nist --format json \
+  | jq '[.[] | select(.min_impact_level != null and .min_impact_level <= "IL5")]'
 
 # CSV for spreadsheets / POA&M drafting
 cloudcomply report nist --format json \

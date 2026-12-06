@@ -57,7 +57,7 @@ type Finding struct {
     Severity         Severity      // CRITICAL | HIGH | MEDIUM | LOW
     AccountsAffected int
     RMFStep          string        // "Assess" | "Monitor" | "Implement" | etc.
-    MinImpactLevel   ImpactLevel   // lowest DoD Cloud Computing SRG Impact Level (IL2/IL4/IL5/IL6) requiring this control for a Mission Owner
+    MinImpactLevel   ImpactLevel   // lowest DoD Cloud Computing SRG Impact Level (IL2/IL4/IL5/IL6) requiring this control for a Mission Owner; empty (JSON null) = unmapped, never a guessed IL2
 }
 ```
 

@@ -29,6 +29,8 @@ Prints a NIST SP 800-53 findings report without any interactive UI. This is the 
 
 The format is checked **before** any AWS call, so a typo fails immediately.
 
+In live mode `MIN_IL` shows `-` (and JSON `min_impact_level` is `null`) because live findings aren't mapped to DoD SRG Impact Levels yet. See [Impact Levels](../concepts/impact-levels.md#current-limitation).
+
 ### Table output
 
 ```console

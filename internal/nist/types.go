@@ -4,6 +4,8 @@
 // rendered (TUI, headless report).
 package nist
 
+import "encoding/json"
+
 type Severity string
 type FindingStatus string
 
@@ -26,7 +28,9 @@ const (
 
 // ImpactLevel is a DoD Cloud Computing SRG Impact Level (IL2/IL4/IL5/IL6).
 // Levels are cumulative: a control required starting at IL2 is also in scope
-// at IL4/IL5/IL6, matching how the SRG's baselines stack in practice.
+// at IL4/IL5/IL6, matching how the SRG's baselines stack in practice. The
+// zero value means unmapped: Security Hub has no notion of impact levels, and
+// reporting a guess would let a Mission Owner scope an ATO on made-up data.
 type ImpactLevel string
 
 const (
@@ -52,10 +56,32 @@ func (l ImpactLevel) Valid() bool {
 	return impactLevelIndex(l) >= 0
 }
 
+// MarshalJSON writes an unmapped level as null rather than "", so JSON
+// consumers can't mistake it for a real level.
+func (l ImpactLevel) MarshalJSON() ([]byte, error) {
+	if l == "" {
+		return []byte("null"), nil
+	}
+	return json.Marshal(string(l))
+}
+
 // ImpactLevelAtOrBelow reports whether a control whose minimum required
-// level is min is also in scope for a Mission Owner targeting target.
+// level is min is also in scope for a Mission Owner targeting target. An
+// unmapped control is never in scope for a specific level.
 func ImpactLevelAtOrBelow(min, target ImpactLevel) bool {
-	return impactLevelIndex(min) <= impactLevelIndex(target)
+	i := impactLevelIndex(min)
+	return i >= 0 && i <= impactLevelIndex(target)
+}
+
+// AnyImpactLevelMapped reports whether at least one finding carries an
+// impact level, i.e. whether IL-scoped views have anything to show.
+func AnyImpactLevelMapped(findings []Finding) bool {
+	for _, f := range findings {
+		if f.MinImpactLevel.Valid() {
+			return true
+		}
+	}
+	return false
 }
 
 // Finding mirrors the shape of a real Security Hub NIST 800-53 finding.
@@ -72,7 +98,7 @@ type Finding struct {
 	Severity         Severity      `json:"severity"`
 	AccountsAffected int           `json:"accounts_affected"`
 	RMFStep          string        `json:"rmf_step"`         // e.g. "Assess", "Monitor", "Implement"
-	MinImpactLevel   ImpactLevel   `json:"min_impact_level"` // lowest DoD CC SRG Impact Level at which this control is required for a Mission Owner
+	MinImpactLevel   ImpactLevel   `json:"min_impact_level"` // lowest DoD CC SRG Impact Level at which this control is required for a Mission Owner; empty (JSON null) when unmapped
 }
 
 // OrgSummary is a lightweight snapshot of the AWS Organization being assessed,
@@ -103,7 +129,7 @@ type CheckResult struct {
 	// Detail explains a FAILED/ERROR result; for ERROR it names the denied
 	// action or failing API call.
 	Detail string `json:"detail,omitempty"`
-	// MinImpactLevel is empty when unknown; RollUp then falls back to IL2,
-	// matching the Security Hub path's long-standing placeholder.
+	// MinImpactLevel is empty when unknown; the rolled-up Finding stays
+	// unmapped unless another result for the control carries a level.
 	MinImpactLevel ImpactLevel `json:"min_impact_level,omitempty"`
 }

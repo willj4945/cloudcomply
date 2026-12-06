@@ -184,8 +184,8 @@ func TestRollUp_SomeFailedAcrossAccounts(t *testing.T) {
 	if f.RMFStep != "Assess" {
 		t.Errorf("RMFStep = %q, want Assess", f.RMFStep)
 	}
-	if f.MinImpactLevel != nist.IL2 {
-		t.Errorf("MinImpactLevel = %v, want IL2 placeholder", f.MinImpactLevel)
+	if f.MinImpactLevel != "" {
+		t.Errorf("MinImpactLevel = %v, want unmapped: Security Hub has no impact levels", f.MinImpactLevel)
 	}
 }
 
