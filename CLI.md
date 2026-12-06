@@ -12,7 +12,7 @@ Quick reminder:
 
 ```text
 cloudcomply [--demo]                              launch the interactive dashboard
-cloudcomply report nist [--format table|json]     print a NIST 800-53 report to stdout
+cloudcomply report nist [--format table|json|csv] print a NIST 800-53 report to stdout
 cloudcomply completion <shell>                    print a shell completion script
 cloudcomply --version | --help
 ```

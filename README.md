@@ -123,7 +123,7 @@ cloudcomply is **pre-1.0**. These parts work today:
 | Dashboard + NIST 800-53 compliance score | ✅ |
 | Findings browser with family and Impact Level filters | ✅ |
 | Live Security Hub + Organizations integration | ✅ |
-| Headless `report nist --format table\|json` | ✅ |
+| Headless `report nist --format table\|json\|csv` | ✅ |
 | Demo mode | ✅ |
 | NIST → DoD SRG Impact Level crosswalk for live data | 🔲 Planned (live findings currently report `IL2`) |
 | Finding detail pane, Markdown/HTML export | 🔲 Planned |

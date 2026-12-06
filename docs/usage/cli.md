@@ -2,7 +2,7 @@
 
 ```text
 cloudcomply [--demo]                              launch the interactive dashboard
-cloudcomply report nist [--format table|json]     print a NIST 800-53 report to stdout
+cloudcomply report nist [--format table|json|csv] print a NIST 800-53 report to stdout
 cloudcomply completion <bash|zsh|fish|powershell> print a shell completion script
 cloudcomply --version | --help
 ```
@@ -25,7 +25,7 @@ Prints a NIST SP 800-53 findings report without any interactive UI. This is the 
 
 | Flag | Default | Description |
 |---|---|---|
-| `--format` | `table` | `table` for aligned human-readable columns, `json` for a stable machine-readable array (see [JSON schema](json-schema.md)) |
+| `--format` | `table` | `table` for aligned human-readable columns, `json` for a stable machine-readable array (see [JSON schema](json-schema.md)), `csv` for spreadsheets and POA&M drafting |
 
 The format is checked **before** any AWS call, so a typo fails immediately.
 
@@ -58,6 +58,24 @@ $ cloudcomply report nist --demo --format json
   ...
 ]
 ```
+
+### CSV output
+
+```console
+$ cloudcomply report nist --demo --format csv > nist-findings.csv
+$ head -3 nist-findings.csv
+control_id,title,family,status,severity,accounts_affected,rmf_step,min_impact_level
+AC-2,Account Management,AC,FAILED,HIGH,12,Assess,IL2
+AC-2(1),Auto Temp/Emergency Accounts,AC,PASSED,LOW,0,Monitor,IL4
+```
+
+- **One row per control.** The columns are every JSON field, with the same names and in the same order (see [JSON schema](json-schema.md)), so the CSV follows the same stability rules.
+- **The header row is always written,** even when there are no findings.
+- **Values are quoted (RFC 4180)** whenever they contain a comma, quote or newline.
+- **Formula-like values are escaped.** A value that starts with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading `'`. Excel and Google Sheets then show the text instead of running it as a formula (CSV injection).
+
+!!! warning "Exports contain account data"
+    Live exports can include real control results and account counts. Write them under `reports/` or `output/`. Both are gitignored, so the files stay out of version control.
 
 Live results are sorted by `control_id`.
 

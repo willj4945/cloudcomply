@@ -5,7 +5,7 @@
 | Interactive dashboard with NIST 800-53 score | ✅ Done |
 | Findings browser with control family + DoD SRG Impact Level filters | ✅ Done |
 | Demo mode (`--demo`) | ✅ Done |
-| Cobra CLI with headless `report nist --format table\|json` | ✅ Done |
+| Cobra CLI with headless `report nist --format table\|json\|csv` | ✅ Done |
 | Live Security Hub + Organizations integration (with single-account fallback) | ✅ Done |
 | NIST → DoD SRG Impact Level crosswalk for live findings | 🔲 Planned |
 | Official NIST control titles in live mode | 🔲 Planned |

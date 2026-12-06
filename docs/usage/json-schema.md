@@ -72,7 +72,8 @@ cloudcomply report nist --format json \
 cloudcomply report nist --format json \
   | jq 'group_by(.family) | map({family: .[0].family, passed: map(select(.status=="PASSED"))|length, scorable: map(select(.status!="NOT_APPLICABLE"))|length})'
 
-# CSV for spreadsheets / POA&M drafting
+# CSV of failed controls only, for POA&M drafting
+# (for every control, use the built-in: report nist --format csv)
 cloudcomply report nist --format json \
-  | jq -r '["control","title","status","severity","accounts"], (.[] | [.control_id,.title,.status,.severity,.accounts_affected]) | @csv'
+  | jq -r '["control","title","status","severity","accounts"], (.[] | select(.status=="FAILED") | [.control_id,.title,.status,.severity,.accounts_affected]) | @csv'
 ```

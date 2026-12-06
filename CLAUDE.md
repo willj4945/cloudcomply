@@ -103,7 +103,7 @@ go mod tidy
 - [x] Realistic fake data generator (`demoFindings`)
 - [x] `.gitignore` covering binaries, credentials, reports, and local Claude settings
 - [x] README with CloudShell quick start, IAM policy, keybindings, and status table
-- [x] Cobra CLI (`cmd/`): `cloudcomply` launches the TUI, `report nist --format table|json` for headless, persistent `--demo`
+- [x] Cobra CLI (`cmd/`): `cloudcomply` launches the TUI, `report nist --format table|json|csv` for headless, persistent `--demo`
 - [x] Live Security Hub + Organizations fetch (`internal/awsclient`)
 - [x] Native-check foundation: `CheckResult`/`RollUp`, crosswalk, cross-account `Scan` engine with region- and account-scoped collectors (not yet wired into `cmd/fetch.go`)
 
@@ -113,7 +113,7 @@ go mod tidy
 2. **Finding detail pane** — press Enter on a table row to open a viewport showing full control description + RMF mapping + remediation guidance
 3. ~~**Live Security Hub integration**~~ (done) — `internal/awsclient/` package, `GetFindings` with NIST standard filter + org scope, async tea.Cmd pattern
 4. **Threat modeling wizard** — `huh` forms, STRIDE categories, Markdown output
-5. **Report export** — `--format markdown|json|html`, output suitable for ATO evidence packages
+5. **Report export** — `--format markdown|html` (json and csv done), output suitable for ATO evidence packages
 6. **Stabilize headless JSON output** — lock the `report nist --format json` schema before anything automated depends on it; this becomes an on-disk contract once item 8 lands, not just a CLI convenience
 7. **Scheduled Lambda execution** — thin handler (new `internal/lambda` or `cmd/lambda`) that calls the same `newFetcher`/`GetNISTFindings` path as `report nist` directly as a library, not by shelling out to the binary. Triggered by EventBridge Scheduler on a per-org cadence (daily/weekly/configurable). This is a separate deployable surface from the core binary — keep it additive, don't let it pull scheduling/AWS-deployment concerns into `cmd/` or `internal/tui`
 8. **S3 result storage + drift detection** — one JSON object per run (`runs/{org-id}/{yyyy-mm-dd}/{unix-ts}.json`, plus a `latest.json` pointer per org); new `internal/drift` package with a pure `Compare(prev, curr []nist.Finding) []DriftEvent` function, no AWS SDK dependency, unit-testable like `buildTable()`

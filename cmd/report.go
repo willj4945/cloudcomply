@@ -29,7 +29,7 @@ var reportNistCmd = &cobra.Command{
 }
 
 func init() {
-	reportNistCmd.Flags().StringVar(&reportFormat, "format", "table", "output format: table|json")
+	reportNistCmd.Flags().StringVar(&reportFormat, "format", "table", "output format: table|json|csv")
 	reportCmd.AddCommand(reportNistCmd)
 	rootCmd.AddCommand(reportCmd)
 }
