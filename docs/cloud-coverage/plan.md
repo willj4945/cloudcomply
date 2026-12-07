@@ -1,7 +1,8 @@
 # Full cloud coverage: plan
 
 > **Status:** Strategy decided (2026-12-07, see [Decisions](#decisions)). Nothing is built yet.
-> Next step: Phase 0 recon. Then roadmap #6 (the JSON format lock) has to land before Phase 1.
+> Next step: Phase 0 recon. Then roadmap #6 (the JSON format lock) and STIG/SRG Phases 1–2 land
+> before Phase 1 (see the Order decision).
 > Internal planning doc, excluded from the docs site.
 >
 > Work phase by phase. Record decisions and phase completion here as they happen.
@@ -167,6 +168,7 @@ is measured in Phase 0 against the budget set in D5.
 |---|---|---|
 | **0 · Recon** | `phase0-recon.md`: pin a Prowler release; count checks per provider; extract its NIST 800-53 r5 mappings (AWS, Kubernetes); compare with Security Hub's NIST standard controls; capture sample OCSF output (AWS and Kubernetes) and choose the `MANUAL`/`MUTED` statuses; measure binary size for the ~15 SDK modules. Seed `parity.csv` with a script run against the pinned tag (never at build time), every row `ingest` or `securityhub` by default. Re-verify the Prowler figures quoted in this plan. | Documents only, no product code |
 | **Roadmap #6 · lock the JSON format** | Versioned `report nist` JSON; per-result output (`--detail`, `source`) defined as additive | Must come before Phase 1, because reading in results is the first source not owned by AWS |
+| **[STIG/SRG](../stig-srg/plan.md) Phases 1–2** | Framework lenses, then attestations and inheritance | Comes before Phase 1 here (STIG/SRG D1) |
 | **1 · Read Prowler's output** | `internal/ingest/prowler`, merging (D3), `--prowler`, demo fixture, Kubernetes results, optional Security Hub product filter, docs (`cli.md`, `json-schema.md`, a new "Using Prowler results" page) | Covers almost all of the breadth on its own |
 | **Roadmap #2 · finding detail pane** | Drill from a control row to its `CheckResult`s and resources, showing each result's source | After Phase 1, a row can combine dozens of checks, so this has to come before more checks are added |
 | **2 · Data/checks split** | `internal/inventory`, `internal/checks`, generated permissions test, per-service limits, `--services`/`--checks`. Includes shared **Phase 0b** (`Scan` connected to `cmd/fetch.go` with its own time budget, `--regions`, `--assume-role-name`). Prove it with 2–3 checks and a timed sandbox scan. | AI Phase 2 and IAM Phase 2 build on this |
@@ -192,8 +194,9 @@ and triage only the new rows that might meet the criteria.
   Update it then.
 
 - **[STIG/SRG plan](../stig-srg/plan.md).** It builds framework lenses, STIG checklists and
-  attestations on top of this plan's results. Its D1 may move its Phases 1–2 ahead of Phase 1
-  here. Its Phase 6 built-in checks must meet this plan's criteria.
+  attestations on top of this plan's results. Per its D1, its Phases 1–2 come before Phase 1
+  here; its D1 holds the combined order of both plans. Its Phase 6 built-in checks must meet this
+  plan's criteria.
 
 ## Decisions
 
@@ -206,8 +209,9 @@ and triage only the new rows that might meet the criteria.
   never holds cluster credentials. This replaces the earlier question of how to reach the
   Kubernetes API.
 - **Other clouds** *(2026-12-07)*: read in only. No built-in Azure, GCP, M365 or GitHub checks.
-- **Order** *(2026-12-07)*: lock the JSON format (#6), then read Prowler's output (Phase 1), then
-  the finding detail pane (#2), then the data/checks split (Phase 2). The AI and IAM tracks are
+- **Order** *(2026-12-07, amended the same day by STIG/SRG D1)*: lock the JSON format (#6),
+  then STIG/SRG Phases 1–2, then read Prowler's output (Phase 1), then the finding detail pane
+  (#2), then the data/checks split (Phase 2). The AI and IAM tracks are
   finished before any new built-in check lists are started.
 
 ## Open decisions

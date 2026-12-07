@@ -1,7 +1,7 @@
 # STIGs, SRGs and DoW frameworks: plan
 
-> **Status:** Proposed (2026-12-07). Nothing is built yet, and every decision in
-> [Open decisions](#open-decisions) is open. Next step: Phase 0 recon. Internal planning doc,
+> **Status:** Proposed (2026-12-07). Nothing is built yet. D1 (order) is decided, see
+> [Decisions](#decisions); D2–D9 are open. Next step: Phase 0 recon. Internal planning doc,
 > excluded from the docs site.
 >
 > Work phase by phase. Record decisions and phase completion here as they happen. Facts marked
@@ -185,8 +185,8 @@ In non-interactive mode, nothing sensitive is written to stdout unless the user 
 
 ## Coordination
 
-- **Cloud-coverage plan.** This plan uses its sources and its built-in checks. D1 decides whether
-  this plan's Phases 1–2 come before the Prowler import.
+- **Cloud-coverage plan.** This plan uses its sources and its built-in checks. Per D1, this
+  plan's Phases 1–2 come before the Prowler import there.
 - **Roadmap #6.** It must land before Phase 1: lenses add JSON fields and a new status value. The
   JSON schema already says status values may grow.
 - **Roadmap #2.** The rule-level view and inheritance details need the finding detail pane.
@@ -197,11 +197,27 @@ In non-interactive mode, nothing sensitive is written to stdout unless the user 
 - **AI track.** AI RMF and OWASP LLM become lenses too, using the same mechanism, once their
   checks exist.
 
+## Decisions
+
+- **D1 · Order compared with the cloud-coverage plan** *(2026-12-07)*: after roadmap #6 (JSON
+  format lock), Phases 1–2 here (lenses, then attestations and inheritance) come before the
+  cloud-coverage plan's Phase 1 (Prowler import). They are what sets cloudcomply apart, and the
+  Prowler import adds breadth. Combined order:
+  1. Phase 0 recon of both plans (documents only, can run in parallel)
+  2. Roadmap #6, lock the JSON format
+  3. STIG/SRG Phase 1, framework lenses
+  4. STIG/SRG Phase 2, attestations and inheritance
+  5. Cloud-coverage Phase 1, Prowler import
+  6. Roadmap #2, finding detail pane
+  7. Cloud-coverage Phase 2, data/checks split (absorbs the shared Phase 0b)
+  8. Then STIG/SRG Phases 3–4 (CMMC, STIG checklists with roadmap #5) and cloud-coverage Phases
+     3–5, in an order to be agreed when Phase 2 lands. The AI and IAM tracks resume on top of
+     Phase 2.
+
 ## Open decisions
 
 | # | Question | Recommendation | Blocks |
 |---|---|---|---|
-| D1 | Order compared with the cloud-coverage plan | After #6: Phases 1–2 here (lenses, attestations, inheritance) come before the Prowler import. They are what sets cloudcomply apart, and the Prowler import adds breadth. | Both plans' next step |
 | D2 | Command-line shape for lenses | `--framework <lens>` on `report` and in the TUI, rather than a new subcommand per framework. Separate `report stig` and `report poam` commands for the file exports. | Phase 1 |
 | D3 | Status for "not reviewed yet" | A new `NOT_REVIEWED` value. It is excluded from the score's numerator but counted in the denominator, so missing work shows as a gap. | Phase 2 |
 | D4 | Attestation file: format and location | JSON (no new dependencies), path chosen by the user, never in the repo. Each entry has an expiry, with a default of 365 days. | Phase 2 |
