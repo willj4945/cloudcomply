@@ -16,7 +16,8 @@
 | S3 result storage + drift detection | 🔲 Planned |
 | Continuous control monitoring dashboard | 🔲 Exploring |
 | Native AI workload checks (Bedrock / SageMaker: AU-12, SC-7, AC-6) mapped to NIST AI RMF and OWASP LLM Top 10 | 🔲 Planned |
-| Prowler-parity coverage: Prowler OCSF ingest, native AWS checks across all service layers, containers, EKS and in-cluster Kubernetes | 🔲 Planned |
+| Prowler results import (AWS, containers, Kubernetes, other clouds) mapped to NIST 800-53 | 🔲 Planned |
+| Built-in foundation, data-protection and EKS checks (works without Security Hub) | 🔲 Planned |
 
 The authoritative, ordered plan lives in the repository's [`CLAUDE.md`](https://github.com/willj4945/cloudcomply/blob/main/CLAUDE.md#whats-next-planned-order) and [`docs/ai-controls/plan.md`](https://github.com/willj4945/cloudcomply/blob/main/docs/ai-controls/plan.md).
 

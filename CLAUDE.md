@@ -127,9 +127,9 @@ Plan for native AU-12 / SC-7 / AC-6 checks on Bedrock and SageMaker, mapped to N
 
 Per-account IAM escalation-path analysis (pure `internal/iampath` engine, `cloudcomply iam paths`, AC-6 results in `report nist`): [docs/iam-escalation/plan.md](docs/iam-escalation/plan.md). Same rules as the AI track — work it phase by phase and record decisions and phase completion in the plan. Its Phase 0b (wiring `Scan` into `cmd/fetch.go`) is shared with AI Phase 2; do it once.
 
-### Full cloud coverage / Prowler parity (separate track)
+### Full cloud coverage (separate track)
 
-Prowler-level breadth across the AWS estate (governance, identity, network, compute, containers, EKS and in-cluster Kubernetes, data, crypto, logging, pipeline, resilience), reported through NIST 800-53 / SRG IL: [docs/cloud-coverage/plan.md](docs/cloud-coverage/plan.md). Three sources (Security Hub, Prowler OCSF ingest, native checks) deduped into one `CheckResult` stream; native checks move to an inventory → pure-check architecture. Same rules as the other tracks. Its Phase 2 absorbs the shared Phase 0b — coordinate with the AI and IAM plans before starting either's Phase 2.
+Cover everything Prowler checks across AWS, containers and Kubernetes by reading in Prowler's OCSF output (plus Security Hub), and spend native effort on compliance depth, not check count: [docs/cloud-coverage/plan.md](docs/cloud-coverage/plan.md). Built-in checks are a short fixed list (foundations, data protection, EKS via the AWS API) admitted only through the plan's criteria; in-cluster Kubernetes and other clouds are read-in only. Order: roadmap #6, Prowler ingest, roadmap #2, then the data/checks split (which absorbs the shared Phase 0b). Same rules as the other tracks.
 
 ## IAM Requirements (for live mode)
 
