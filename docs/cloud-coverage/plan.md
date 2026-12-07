@@ -191,6 +191,10 @@ and triage only the new rows that might meet the criteria.
 - **CLAUDE.md "Data model".** The claim "replace `demoFindings()` only" goes stale at Phase 1.
   Update it then.
 
+- **[STIG/SRG plan](../stig-srg/plan.md).** It builds framework lenses, STIG checklists and
+  attestations on top of this plan's results. Its D1 may move its Phases 1–2 ahead of Phase 1
+  here. Its Phase 6 built-in checks must meet this plan's criteria.
+
 ## Decisions
 
 - **Strategy** *(2026-12-07)*:

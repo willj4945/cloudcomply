@@ -67,7 +67,7 @@ type Finding struct {
 
 ### Documentation
 
-User-facing docs are an MkDocs Material site in `docs/` (config: `mkdocs.yml`), published to https://willj4945.github.io/cloudcomply/ by `.github/workflows/docs.yml`. Any change to commands, flags, output fields, or AWS API calls must update the matching page (`docs/usage/cli.md`, `docs/usage/json-schema.md`, `docs/aws/permissions.md`). `docs/ai-controls/` is internal planning and is excluded from the site.
+User-facing docs are an MkDocs Material site in `docs/` (config: `mkdocs.yml`), published to https://willj4945.github.io/cloudcomply/ by `.github/workflows/docs.yml`. Any change to commands, flags, output fields, or AWS API calls must update the matching page (`docs/usage/cli.md`, `docs/usage/json-schema.md`, `docs/aws/permissions.md`). `docs/ai-controls/`, `docs/iam-escalation/`, `docs/cloud-coverage/` and `docs/stig-srg/` are internal planning and are excluded from the site.
 
 ## Common Commands
 
@@ -130,6 +130,10 @@ Per-account IAM escalation-path analysis (pure `internal/iampath` engine, `cloud
 ### Full cloud coverage (separate track)
 
 Cover everything Prowler checks across AWS, containers and Kubernetes by reading in Prowler's OCSF output (plus Security Hub), and spend native effort on compliance depth, not check count: [docs/cloud-coverage/plan.md](docs/cloud-coverage/plan.md). Built-in checks are a short fixed list (foundations, data protection, EKS via the AWS API) admitted only through the plan's criteria; in-cluster Kubernetes and other clouds are read-in only. Order: roadmap #6, Prowler ingest, roadmap #2, then the data/checks split (which absorbs the shared Phase 0b). Same rules as the other tracks.
+
+### STIGs, SRGs and DoW frameworks (separate track)
+
+Framework lenses (FedRAMP, SRG IL4/IL5 incl. FedRAMP+, CMMC L2 / NIST 800-171 r2) over the existing 800-53 results via CCIs and published mappings; STIG rule-level results with `.ckl`/`.cklb` export; attestations, inheritance (user-supplied AWS CRM), SPRS score and draft POA&M: [docs/stig-srg/plan.md](docs/stig-srg/plan.md). No new check engine; OS STIGs are read in from SCAP/Evaluate-STIG results. Its D1 decides ordering against the cloud-coverage plan. Same rules as the other tracks.
 
 ## IAM Requirements (for live mode)
 
