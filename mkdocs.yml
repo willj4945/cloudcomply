@@ -10,6 +10,8 @@ copyright: cloudcomply is released under the MIT License.
 exclude_docs: |
   ai-controls/
   iam-escalation/
+  cloud-coverage/
+  stig-srg/
   requirements.txt
 
 theme:
