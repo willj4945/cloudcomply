@@ -1,7 +1,9 @@
 # STIGs, SRGs and DoW frameworks: plan
 
 > **Status:** Proposed (2026-12-07). Nothing is built yet. D1 (order) is decided, see
-> [Decisions](#decisions); D2–D9 are open. Next step: Phase 0 recon. Internal planning doc,
+> [Decisions](#decisions); D2–D10 are open. Phase 0 recon done (2026-12-08, see
+> [phase0-recon.md](phase0-recon.md)) except for the DISA and NIST downloads this session
+> couldn't reach, which are listed there. Next: roadmap #6, then Phase 1. Internal planning doc,
 > excluded from the docs site.
 >
 > Work phase by phase. Record decisions and phase completion here as they happen. Facts marked
@@ -27,11 +29,14 @@ This plan adds no new check engine. It adds:
 ### The bridge: CCIs
 
 Every STIG and SRG rule lists one or more Control Correlation Identifiers (CCIs). DISA's CCI list
-maps each CCI to NIST 800-53 controls *(verify which Rev 5 mappings are published)*.
+maps each CCI to NIST 800-53 controls. Phase 0 confirmed that Rev 5 references exist; the list
+includes the Rev 5-only SR and PT families.
 
 The other frameworks reach 800-53 too:
-- NIST SP 800-171 Rev 2 maps to 800-53 through NIST's own published tables.
-- FedRAMP baselines are lists of 800-53 controls, published in OSCAL by GSA.
+- NIST SP 800-171 Rev 2 maps to 800-53 through Appendix D of the Rev 2 publication. That
+  mapping is to 800-53 **Rev 4**, so it needs converting to Rev 5 (D10).
+- FedRAMP baselines are lists of 800-53 controls, published in OSCAL by GSA. NIST's own Rev 5
+  Low, Moderate and High baselines are published in OSCAL too.
 - The Cloud Computing SRG's FedRAMP+ additions (the C and CE controls) are also lists of 800-53
   controls.
 
@@ -120,11 +125,11 @@ shared and which is the customer's.
 
 | Content | Automated (cloudcomply) | Automated (read in) | Documentation or attestation |
 |---|---|---|---|
-| **Cloud Computing SRG, Mission Owner side** *(verify current release and which parts are published as XCCDF)* | Checks that depend on impact level: data only in US or GovCloud regions at IL4 and above, FIPS endpoints, encryption at rest and in transit, logging, internet exposure in IL5-tagged VPCs (a partial check for the Cloud Access Point requirement) | Prowler and Security Hub results, through the 800-53 mapping | Connection through the Cloud Access Point, incident reporting to DoW, personnel |
+| **Cloud Computing SRG, Mission Owner side** (split since June 2024 into a CSP SRG and an MO SRG; Mission Owner OS and network SRGs are published as XCCDF; current release unverified) | Checks that depend on impact level: data only in US or GovCloud regions at IL4 and above, FIPS endpoints, encryption at rest and in transit, logging, internet exposure in IL5-tagged VPCs (a partial check for the Cloud Access Point requirement) | Prowler and Security Hub results, through the 800-53 mapping | Connection through the Cloud Access Point, incident reporting to DoW, personnel |
 | **SRG FedRAMP+ additions (C and CE)** | Whatever existing results cover them | The same | The rest, through attestations |
 | **Kubernetes STIG** (V2R6, 92 rules, April 2026) | On EKS: rules about the managed control plane are pre-filled as inherited. Workload, RBAC and pod-security rules come from built-in EKS checks where they exist. | Prowler's Kubernetes results, mapped to STIG rules; kubelet and node rules from node scans | Process rules |
 | **Container Platform SRG** | Overlaps with the EKS and ECS checks | Prowler container results | Process rules |
-| **Operating-system STIGs on EC2** (RHEL, Ubuntu, Windows; *verify whether Amazon Linux 2023 has one*) | None | SCAP results files from SCC or OpenSCAP, or checklists from Evaluate-STIG (Phase 7) | n/a |
+| **Operating-system STIGs on EC2** (RHEL, Ubuntu, Windows; Amazon Linux 2023 has one, V1R4 newest found) | None | SCAP results files from SCC or OpenSCAP, or checklists from Evaluate-STIG (Phase 7) | n/a |
 | **Database STIGs** (for example PostgreSQL on RDS) | Settings AWS exposes: parameter groups, TLS, audit logging | n/a | The parts AWS is responsible for are inherited, the rest attested |
 | **Application Security & Development STIG** (SaaS) | A few: TLS, session handling, logging | n/a | Most of it |
 | **NIST SP 800-171 Rev 2 (CMMC Level 2)** | Every requirement that maps to an automated 800-53 result | The same, including M365 results from Prowler (D9) | The many policy requirements, through attestations |
@@ -146,10 +151,10 @@ In non-interactive mode, nothing sensitive is written to stdout unless the user 
 
 | Phase | Deliverable | Depends on |
 |---|---|---|
-| **0 · Recon** | `phase0-recon.md`. Settle every *(verify)* fact in this plan. See [Phase 0 checklist](#phase-0-checklist). | None |
+| **0 · Recon** ✅ done 2026-12-08, downloads pending | [`phase0-recon.md`](phase0-recon.md). Settle every *(verify)* fact in this plan. See [Phase 0 checklist](#phase-0-checklist). | None |
 | **1 · Framework lenses** | `internal/frameworks`: CCI list loader, 800-171 Rev 2 → 800-53 mapping, FedRAMP Rev 5 baselines (from GSA's OSCAL files), SRG impact-level and FedRAMP+ sets. Lens filter and score; TUI lens tab; `report` lens output; docs. Additive JSON only. | Roadmap #6 (JSON format lock) |
 | **2 · Attestations and inheritance** | `NOT_REVIEWED` status (D3); attestation file and loader (D4), with expiry; customer responsibility matrix import; inherited and attested controls shown in lenses, never counted as an automated pass | 1 |
-| **3 · CMMC Level 2** | `cmmc-l2` lens with assessment objectives (800-171A); SPRS score and deductions; draft POA&M including the rules on which requirements may be on a POA&M *(verify current CMMC thresholds)* | 1, 2 |
+| **3 · CMMC Level 2** | `cmmc-l2` lens with assessment objectives (800-171A); SPRS score and deductions (DoD Assessment Methodology v1.2.1); draft POA&M including the rules on which requirements may be on a POA&M, encoded from 32 CFR 170. Framed around **self-assessment and SPRS**: Phase 2 of CMMC (C3PAO assessments) has been suspended since 2026-07-13, and self-assessments, SPRS scores and affirmations still apply. | 1, 2, D10 |
 | **4 · STIG engine and checklist export** | `internal/stig`: XCCDF benchmark parser, checklist model, `.ckl` and `.cklb` writers. Rule-mapping data: which built-in, Security Hub or Prowler check answers which STIG rule. Rule-level TUI view. Goes with roadmap #5 (report export). | 1, 2; roadmap #2 (detail pane) for the TUI view |
 | **5 · Kubernetes STIG on EKS** | Pre-filled inherited rules with justifications; Prowler Kubernetes results and built-in EKS checks mapped to STIG rules | 4; cloud-coverage Phases 1 and 5 |
 | **6 · Cloud Computing SRG checks** | Built-in checks that depend on impact level (regions, FIPS endpoints, exposure). Must meet criterion 1 or 3 of the cloud-coverage plan's [criteria for built-in checks](../cloud-coverage/plan.md#criteria-for-built-in-checks). | Cloud-coverage Phase 2 |
@@ -219,13 +224,14 @@ In non-interactive mode, nothing sensitive is written to stdout unless the user 
 | # | Question | Recommendation | Blocks |
 |---|---|---|---|
 | D2 | Command-line shape for lenses | `--framework <lens>` on `report` and in the TUI, rather than a new subcommand per framework. Separate `report stig` and `report poam` commands for the file exports. | Phase 1 |
-| D3 | Status for "not reviewed yet" | A new `NOT_REVIEWED` value. It is excluded from the score's numerator but counted in the denominator, so missing work shows as a gap. | Phase 2 |
+| D3 | Status for "not reviewed yet" | A new `NOT_REVIEWED` value. It is excluded from the score's numerator but counted in the denominator, so missing work shows as a gap. Prowler's `MANUAL` results need it too (cloud-coverage recon), so decide it once for both plans. | Phase 2 |
 | D4 | Attestation file: format and location | JSON (no new dependencies), path chosen by the user, never in the repo. Each entry has an expiry, with a default of 365 days. | Phase 2 |
 | D5 | Ship DISA content in the binary, or have users download it | Ship the CCI list and the framework mappings that are cleared for public release, with versions recorded. STIG XCCDF files are supplied by the user (`--benchmark <file>`), so new STIG releases don't need a new cloudcomply release. | Phases 1, 4 |
 | D6 | Checklist formats | Export both `.cklb` and `.ckl`. Read both in Phase 7. | Phase 4 |
 | D7 | Draft SSP statements | Yes, but only as Markdown drafts with an explicit "draft, generated from evidence" header, and after Phase 4 | Phase 8 |
-| D8 | Where the CMMC rules come from | The current official sources found in Phase 0. Store each rule with its source and version, as the crosswalk already does for mappings. | Phase 3 |
+| D8 | Where the CMMC rules come from | 32 CFR 170 and the DoD Assessment Methodology v1.2.1 (Phase 0 found that secondary sources conflict). Store each rule with its source and version, as the crosswalk already does for mappings. | Phase 3 |
 | D9 | CMMC coverage outside AWS | M365 GCC High results through the Prowler import only, clearly marked as read in. No built-in M365 checks. | Phase 3 |
+| D10 | How 800-171 Rev 2 maps to 800-53 Rev 5 (the only official mapping, Appendix D, is to Rev 4) | Convert Appendix D's Rev 4 mappings to Rev 5 using NIST's Rev 4 → Rev 5 comparison, and flag every row where a Rev 4 control was withdrawn or merged | Phase 3 |
 
 ## Risks
 
