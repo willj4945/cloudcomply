@@ -67,7 +67,7 @@ type Finding struct {
 
 ### Documentation
 
-User-facing docs are an MkDocs Material site in `docs/` (config: `mkdocs.yml`), published to https://willj4945.github.io/cloudcomply/ by `.github/workflows/docs.yml`. Any change to commands, flags, output fields, or AWS API calls must update the matching page (`docs/usage/cli.md`, `docs/usage/json-schema.md`, `docs/aws/permissions.md`). `docs/ai-controls/`, `docs/iam-escalation/`, `docs/cloud-coverage/` and `docs/stig-srg/` are internal planning and are excluded from the site.
+User-facing docs are an MkDocs Material site in `docs/` (config: `mkdocs.yml`), published to https://willj4945.github.io/cloudcomply/ by `.github/workflows/docs.yml`. Any change to commands, flags, output fields, or AWS API calls must update the matching page (`docs/usage/cli.md`, `docs/usage/json-schema.md`, `docs/aws/permissions.md`). `docs/ai-controls/`, `docs/iam-escalation/`, `docs/cloud-coverage/`, `docs/stig-srg/` and `docs/lab/` are internal planning and are excluded from the site.
 
 ## Common Commands
 
@@ -134,6 +134,10 @@ Cover everything Prowler checks across AWS, containers and Kubernetes by reading
 ### STIGs, SRGs and DoW frameworks (separate track)
 
 Framework lenses (FedRAMP, SRG IL4/IL5 incl. FedRAMP+, CMMC L2 / NIST 800-171 r2) over the existing 800-53 results via CCIs and published mappings; STIG rule-level results with `.ckl`/`.cklb` export; attestations, inheritance (user-supplied AWS CRM), SPRS score and draft POA&M: [docs/stig-srg/plan.md](docs/stig-srg/plan.md). No new check engine; OS STIGs are read in from SCAP/Evaluate-STIG results. Per its D1, its Phases 1–2 (lenses, attestations, inheritance) come right after roadmap #6 and before the Prowler import; D1 holds the combined order. Same rules as the other tracks.
+
+### Development lab org (supporting track)
+
+A long-lived plain-Organizations AWS lab (management, security-tooling, log-archive, workload-good, workload-bad, eks-lab) that the other tracks test against: [docs/lab/plan.md](docs/lab/plan.md). Built from CloudFormation in `deploy/lab/`; every built-in check adds its pass case, fail case and `expected.json` entry in the same change. Anything saved from the lab is sanitized before it is committed — this repo is public. GovCloud comes later (STIG/SRG Phase 6).
 
 ## IAM Requirements (for live mode)
 
