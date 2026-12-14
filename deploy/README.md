@@ -59,7 +59,7 @@ The account cloudcomply runs from doesn't need the role: cloudcomply uses its ow
 
 ## 3. Permissions for the identity that runs cloudcomply
 
-These permissions go on the role or user you run cloudcomply as, in the assessor account. They're in addition to the Security Hub permissions in the [README](../README.md#aws-permissions).
+These permissions go on the role or user you run cloudcomply as, in the assessor account. They're in addition to the Security Hub permissions on the [IAM permissions](https://willj4945.github.io/cloudcomply/aws/permissions/#minimal-policy) page.
 
 ```json
 {

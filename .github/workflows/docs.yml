@@ -54,3 +54,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      # deploy-pages reports success even when Settings → Pages → Source is
+      # "Deploy from a branch", in which case Jekyll's render of the repo is
+      # served instead and every MkDocs URL 404s. Retries cover CDN lag.
+      - name: Verify the MkDocs site is what's served
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          check() {
+            curl -fsS "${PAGE_URL}" | grep -q '<meta name="generator" content="mkdocs' || return 1
+            for path in usage/cli/ aws/permissions/ search/search_index.json; do
+              curl -fsS -o /dev/null "${PAGE_URL}${path}" || return 1
+            done
+          }
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if check; then echo "MkDocs site is live at ${PAGE_URL}"; exit 0; fi
+            echo "attempt ${attempt}: site not serving MkDocs pages yet; retrying in 15s"
+            sleep 15
+          done
+          echo "::error::${PAGE_URL} is not serving the MkDocs build. Set Settings → Pages → Source to 'GitHub Actions' and re-run this workflow."
+          exit 1
