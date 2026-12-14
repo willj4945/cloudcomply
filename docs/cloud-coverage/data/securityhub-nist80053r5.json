@@ -1,0 +1,5075 @@
+{
+ "controls": {
+  "ACM.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SC-28(3)",
+    "SC-7(16)"
+   ],
+   "title": "Imported and ACM-issued certificates should be renewed after a specified time period"
+  },
+  "ACM.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RSA certificates managed by ACM should use a key length of at least 2,048 bits"
+  },
+  "ACM.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ACM certificates should be tagged"
+  },
+  "APIGateway.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-7(8)"
+   ],
+   "title": "API Gateway REST and WebSocket API execution logging should be enabled"
+  },
+  "APIGateway.10": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "API Gateway V2 integrations should use HTTPS for private connections"
+  },
+  "APIGateway.11": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "API Gateway domain names should use recommended security policies"
+  },
+  "APIGateway.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "API Gateway REST API stages should be configured to use SSL certificates for backend authentication"
+  },
+  "APIGateway.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7"
+   ],
+   "title": "API Gateway REST API stages should have AWS X-Ray tracing enabled"
+  },
+  "APIGateway.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)"
+   ],
+   "title": "API Gateway should be associated with a WAF Web ACL"
+  },
+  "APIGateway.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "API Gateway REST API cache data should be encrypted at rest"
+  },
+  "APIGateway.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-3",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "API Gateway routes should specify an authorization type"
+  },
+  "APIGateway.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-7(8)"
+   ],
+   "title": "Access logging should be configured for API Gateway V2 Stages"
+  },
+  "Account.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "Security contact information should be provided for an AWS account"
+  },
+  "Account.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "AWS accounts should be part of an AWS Organizations organization"
+  },
+  "AppSync.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS AppSync should have field-level logging enabled"
+  },
+  "AppSync.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS AppSync GraphQL APIs should be tagged"
+  },
+  "AppSync.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "AWS AppSync GraphQL APIs should not be authenticated with API keys"
+  },
+  "AutoScaling.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "CP-2(2)",
+    "SI-2"
+   ],
+   "title": "Auto Scaling groups associated with a load balancer should use ELB health checks"
+  },
+  "AutoScaling.10": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 Auto Scaling groups should be tagged"
+  },
+  "AutoScaling.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-2(2)",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Amazon EC2 Auto Scaling group should cover multiple Availability Zones"
+  },
+  "AutoScaling.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6",
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Auto Scaling group launch configurations should configure EC2 instances to require Instance Metadata Service Version 2 (IMDSv2)"
+  },
+  "AutoScaling.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "Auto Scaling group launch configuration should not have a metadata response hop limit greater than 1"
+  },
+  "AutoScaling.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-2(2)",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Auto Scaling groups should use multiple instance types in multiple Availability Zones"
+  },
+  "AutoScaling.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "Amazon EC2 Auto Scaling groups should use Amazon EC2 launch templates"
+  },
+  "Autoscaling.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon EC2 instances launched using Auto Scaling group launch configurations should not have Public IP addresses"
+  },
+  "Backup.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-9(8)",
+    "SI-12"
+   ],
+   "title": "AWS Backup recovery points should be encrypted at rest"
+  },
+  "Backup.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Backup recovery points should be tagged"
+  },
+  "Backup.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Backup vaults should be tagged"
+  },
+  "Backup.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Backup report plans should be tagged"
+  },
+  "Backup.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Backup backup plans should be tagged"
+  },
+  "Bedrock.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Amazon Bedrock data sources should be encrypted with customer managed AWS KMS keys"
+  },
+  "BedrockAgentCore.1": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Bedrock AgentCore runtimes should be configured with VPC network mode"
+  },
+  "BedrockAgentCore.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Bedrock AgentCore Gateways should require authorization for inbound requests"
+  },
+  "BedrockAgentCore.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Bedrock AgentCore Memory should be encrypted with customer managed AWS KMS keys"
+  },
+  "BedrockAgentCore.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Bedrock AgentCore Gateway should be encrypted with customer managed AWS KMS keys"
+  },
+  "BedrockAgentCore.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Bedrock AgentCore custom browsers should not use public network mode"
+  },
+  "BedrockAgentCore.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Bedrock AgentCore custom browsers should have session recording enabled"
+  },
+  "BedrockAgentCore.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Bedrock AgentCore custom code interpreters should use a private network configuration"
+  },
+  "CloudFront.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SC-7(11)",
+    "SC-7(16)"
+   ],
+   "title": "CloudFront distributions should have a default root object configured"
+  },
+  "CloudFront.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "CloudFront distributions should not use deprecated SSL protocols between edge locations and custom origins"
+  },
+  "CloudFront.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "CloudFront distributions should not point to non-existent S3 origins"
+  },
+  "CloudFront.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "CloudFront distributions should use origin access control"
+  },
+  "CloudFront.14": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "CloudFront distributions should be tagged"
+  },
+  "CloudFront.15": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "CloudFront distributions should use the recommended TLS security policy"
+  },
+  "CloudFront.16": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "CloudFront distributions should use origin access control for Lambda function URL origins"
+  },
+  "CloudFront.17": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "CloudFront distributions should use trusted key groups for signed URLs and cookies"
+  },
+  "CloudFront.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "CloudFront distributions should require encryption in transit"
+  },
+  "CloudFront.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "CloudFront distributions should have origin failover configured"
+  },
+  "CloudFront.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "CloudFront distributions should have logging enabled"
+  },
+  "CloudFront.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)"
+   ],
+   "title": "CloudFront distributions should have WAF enabled"
+  },
+  "CloudFront.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "CloudFront distributions should use custom SSL/TLS certificates"
+  },
+  "CloudFront.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "CloudFront distributions should use SNI to serve HTTPS requests"
+  },
+  "CloudFront.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "CloudFront distributions should encrypt traffic to custom origins"
+  },
+  "CloudTrail.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-14(1)",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SA-8(22)",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "CloudTrail should be enabled and configured with at least one multi-Region trail that includes read and write management events"
+  },
+  "CloudTrail.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "CloudTrail Lake event data stores should be encrypted with customer managed AWS KMS keys"
+  },
+  "CloudTrail.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "CloudTrail should have encryption at-rest enabled"
+  },
+  "CloudTrail.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "At least one CloudTrail trail should be enabled"
+  },
+  "CloudTrail.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "SI-4",
+    "SI-7(1)",
+    "SI-7(3)",
+    "SI-7(7)"
+   ],
+   "title": "CloudTrail log file validation should be enabled"
+  },
+  "CloudTrail.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(1)",
+    "AU-6(3)",
+    "AU-6(4)",
+    "AU-6(5)",
+    "AU-7(1)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-20",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-4(5)",
+    "SI-7(8)"
+   ],
+   "title": "CloudTrail trails should be integrated with Amazon CloudWatch Logs"
+  },
+  "CloudTrail.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure the S3 bucket used to store CloudTrail logs is not publicly accessible"
+  },
+  "CloudTrail.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure S3 bucket access logging is enabled on the CloudTrail S3 bucket"
+  },
+  "CloudTrail.9": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "CloudTrail trails should be tagged"
+  },
+  "CloudWatch.1": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "A log metric filter and alarm should exist for usage of the \"root\" user"
+  },
+  "CloudWatch.10": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for security group changes"
+  },
+  "CloudWatch.11": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for changes to Network Access Control Lists (NACL)"
+  },
+  "CloudWatch.12": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for changes to network gateways"
+  },
+  "CloudWatch.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for route table changes"
+  },
+  "CloudWatch.14": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for VPC changes"
+  },
+  "CloudWatch.15": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-6(1)",
+    "AU-6(5)",
+    "CA-7",
+    "IR-4(1)",
+    "IR-4(5)",
+    "SI-2",
+    "SI-20",
+    "SI-4(12)",
+    "SI-4(5)"
+   ],
+   "title": "CloudWatch alarms should have specified actions configured"
+  },
+  "CloudWatch.16": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-10",
+    "AU-11",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SI-12"
+   ],
+   "title": "CloudWatch log groups should be retained for a specified time period"
+  },
+  "CloudWatch.17": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-6(1)",
+    "AU-6(5)",
+    "CA-7",
+    "SI-2",
+    "SI-4(12)"
+   ],
+   "title": "CloudWatch alarm actions should be activated"
+  },
+  "CloudWatch.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for unauthorized API calls"
+  },
+  "CloudWatch.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for Management Console sign-in without MFA"
+  },
+  "CloudWatch.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for IAM policy changes"
+  },
+  "CloudWatch.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for CloudTrail configuration changes"
+  },
+  "CloudWatch.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for AWS Management Console authentication failures"
+  },
+  "CloudWatch.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for disabling or scheduled deletion of customer managed keys"
+  },
+  "CloudWatch.8": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for S3 bucket policy changes"
+  },
+  "CloudWatch.9": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a log metric filter and alarm exist for AWS Config configuration changes"
+  },
+  "CodeBuild.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SA-3"
+   ],
+   "title": "CodeBuild Bitbucket source repository URLs should not contain sensitive credentials"
+  },
+  "CodeBuild.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "IA-5(7)",
+    "SA-3"
+   ],
+   "title": "CodeBuild project environment variables should not contain clear text credentials"
+  },
+  "CodeBuild.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SI-7(6)"
+   ],
+   "title": "CodeBuild S3 logs should be encrypted"
+  },
+  "CodeBuild.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(12)",
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "AU-9(7)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "CodeBuild project environments should have a logging AWS Configuration"
+  },
+  "CodeBuild.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "CodeBuild report group exports should be encrypted at rest"
+  },
+  "Config.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-3",
+    "CM-6(1)",
+    "CM-8",
+    "CM-8(2)"
+   ],
+   "title": "AWS Config should be enabled and use the service-linked role for resource recording"
+  },
+  "DMS.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Database Migration Service replication instances should not be public"
+  },
+  "DMS.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17",
+    "AC-2",
+    "AC-3",
+    "AC-6",
+    "IA-2",
+    "IA-5"
+   ],
+   "title": "DMS endpoints for Neptune databases should have IAM authorization enabled"
+  },
+  "DMS.11": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-3",
+    "AC-6",
+    "IA-2",
+    "IA-5"
+   ],
+   "title": "DMS endpoints for MongoDB should have an authentication mechanism enabled"
+  },
+  "DMS.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SC-13",
+    "SC-8"
+   ],
+   "title": "DMS endpoints for Redis OSS should have TLS enabled"
+  },
+  "DMS.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "DMS replication instances should be configured to use multiple Availability Zones"
+  },
+  "DMS.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "DMS certificates should be tagged"
+  },
+  "DMS.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "DMS event subscriptions should be tagged"
+  },
+  "DMS.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "DMS replication instances should be tagged"
+  },
+  "DMS.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "DMS replication subnet groups should be tagged"
+  },
+  "DMS.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "DMS replication instances should have automatic minor version upgrade enabled"
+  },
+  "DMS.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "DMS replication tasks for the target database should have logging enabled"
+  },
+  "DMS.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "DMS replication tasks for the source database should have logging enabled"
+  },
+  "DMS.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)"
+   ],
+   "title": "DMS endpoints should use SSL"
+  },
+  "DataFirehose.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-3",
+    "AU-3",
+    "SC-12",
+    "SC-13",
+    "SC-28"
+   ],
+   "title": "Firehose delivery streams should be encrypted at rest"
+  },
+  "DocumentDB.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Amazon DocumentDB clusters should be encrypted at rest"
+  },
+  "DocumentDB.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-12"
+   ],
+   "title": "Amazon DocumentDB clusters should have an adequate backup retention period"
+  },
+  "DocumentDB.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon DocumentDB manual cluster snapshots should not be public"
+  },
+  "DocumentDB.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Amazon DocumentDB clusters should publish audit logs to CloudWatch Logs"
+  },
+  "DocumentDB.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "Amazon DocumentDB clusters should have deletion protection enabled"
+  },
+  "DocumentDB.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Amazon DocumentDB clusters should be encrypted in transit"
+  },
+  "DynamoDB.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-2(2)",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "DynamoDB tables should automatically scale capacity with demand"
+  },
+  "DynamoDB.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "DynamoDB tables should have point-in-time recovery enabled"
+  },
+  "DynamoDB.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "DynamoDB Accelerator (DAX) clusters should be encrypted at rest"
+  },
+  "DynamoDB.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "DynamoDB tables should be present in a backup plan"
+  },
+  "DynamoDB.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "DynamoDB tables should be tagged"
+  },
+  "DynamoDB.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "DynamoDB tables should have deletion protection enabled"
+  },
+  "DynamoDB.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17",
+    "SC-13",
+    "SC-23",
+    "SC-8"
+   ],
+   "title": "DynamoDB Accelerator clusters should be encrypted in transit"
+  },
+  "EC2.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon EBS snapshots should not be configured to be publicly restorable"
+  },
+  "EC2.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)"
+   ],
+   "title": "Amazon EC2 should be configured to use VPC endpoints that are created for the Amazon EC2 service"
+  },
+  "EC2.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-8(1)"
+   ],
+   "title": "Unused Amazon EC2 EIPs should be removed"
+  },
+  "EC2.13": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "CM-7",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(5)"
+   ],
+   "title": "Security groups should not allow ingress from 0.0.0.0/0 or ::/0 to port 22"
+  },
+  "EC2.14": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Security groups should not allow ingress from 0.0.0.0/0 or ::/0 to port 3389"
+  },
+  "EC2.15": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon EC2 subnets should not automatically assign public IP addresses"
+  },
+  "EC2.16": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-8(1)"
+   ],
+   "title": "Unused Network Access Control Lists should be removed"
+  },
+  "EC2.17": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)"
+   ],
+   "title": "Amazon EC2 instances should not use multiple ENIs"
+  },
+  "EC2.170": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 launch templates should use Instance Metadata Service Version 2 (IMDSv2)"
+  },
+  "EC2.171": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 VPN connections should have logging enabled"
+  },
+  "EC2.172": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 VPC Block Public Access settings should block internet gateway traffic"
+  },
+  "EC2.173": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 Spot Fleet requests with launch parameters should enable encryption for attached EBS volumes"
+  },
+  "EC2.174": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 DHCP option sets should be tagged"
+  },
+  "EC2.175": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 launch templates should be tagged"
+  },
+  "EC2.176": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 prefix lists should be tagged"
+  },
+  "EC2.177": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 traffic mirror sessions should be tagged"
+  },
+  "EC2.178": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 traffic mirror filters should be tagged"
+  },
+  "EC2.179": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 traffic mirror targets should be tagged"
+  },
+  "EC2.18": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(5)"
+   ],
+   "title": "Security groups should only allow unrestricted incoming traffic for authorized ports"
+  },
+  "EC2.180": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 network interfaces should have source/destination checking enabled"
+  },
+  "EC2.181": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 launch templates should enable encryption for attached EBS volumes"
+  },
+  "EC2.182": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Block public access settings should be enabled for Amazon EBS snapshots"
+  },
+  "EC2.183": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 VPN connections should use IKEv2 protocol"
+  },
+  "EC2.19": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-7",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(5)"
+   ],
+   "title": "Security groups should not allow unrestricted access to ports with high risk"
+  },
+  "EC2.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(5)"
+   ],
+   "title": "VPC default security groups should not allow inbound or outbound traffic"
+  },
+  "EC2.20": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Both VPN tunnels for an AWS Site-to-Site VPN connection should be up"
+  },
+  "EC2.21": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-7",
+    "SC-7",
+    "SC-7(21)",
+    "SC-7(5)"
+   ],
+   "title": "Network ACLs should not allow ingress from 0.0.0.0/0 to port 22 or port 3389"
+  },
+  "EC2.22": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Unused Amazon EC2 security groups should be removed"
+  },
+  "EC2.23": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Amazon EC2 Transit Gateways should not automatically accept VPC attachment requests"
+  },
+  "EC2.24": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "Amazon EC2 paravirtual instance types should not be used"
+  },
+  "EC2.25": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon EC2 launch templates should not assign public IPs to network interfaces"
+  },
+  "EC2.28": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "EBS volumes should be covered by a backup plan"
+  },
+  "EC2.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Attached Amazon EBS volumes should be encrypted at-rest"
+  },
+  "EC2.33": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 transit gateway attachments should be tagged"
+  },
+  "EC2.34": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 transit gateway route tables should be tagged"
+  },
+  "EC2.35": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 network interfaces should be tagged"
+  },
+  "EC2.36": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 customer gateways should be tagged"
+  },
+  "EC2.37": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 Elastic IP addresses should be tagged"
+  },
+  "EC2.38": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 instances should be tagged"
+  },
+  "EC2.39": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 internet gateways should be tagged"
+  },
+  "EC2.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "Stopped EC2 instances should be removed after a specified time period"
+  },
+  "EC2.40": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 NAT gateways should be tagged"
+  },
+  "EC2.41": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 network ACLs should be tagged"
+  },
+  "EC2.42": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 route tables should be tagged"
+  },
+  "EC2.43": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 security groups should be tagged"
+  },
+  "EC2.44": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 subnets should be tagged"
+  },
+  "EC2.45": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 volumes should be tagged"
+  },
+  "EC2.46": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Amazon VPCs should be tagged"
+  },
+  "EC2.47": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Amazon VPC endpoint services should be tagged"
+  },
+  "EC2.48": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Amazon VPC flow logs should be tagged"
+  },
+  "EC2.49": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Amazon VPC peering connections should be tagged"
+  },
+  "EC2.50": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 VPN gateways should be tagged"
+  },
+  "EC2.51": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(12)",
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "AU-9(7)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "EC2 Client VPN endpoints should have client connection logging enabled"
+  },
+  "EC2.52": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 transit gateways should be tagged"
+  },
+  "EC2.53": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 security groups should not allow ingress from 0.0.0.0/0 to remote server administration ports"
+  },
+  "EC2.54": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EC2 security groups should not allow ingress from ::/0 to remote server administration ports"
+  },
+  "EC2.55": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)"
+   ],
+   "title": "VPCs should be configured with an interface endpoint for ECR API"
+  },
+  "EC2.56": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)"
+   ],
+   "title": "VPCs should be configured with an interface endpoint for Docker Registry"
+  },
+  "EC2.57": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)"
+   ],
+   "title": "VPCs should be configured with an interface endpoint for Systems Manager"
+  },
+  "EC2.58": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)"
+   ],
+   "title": "VPCs should be configured with an interface endpoint for Systems Manager Incident Manager Contacts"
+  },
+  "EC2.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SI-7(8)"
+   ],
+   "title": "VPC flow logging should be enabled in all VPCs"
+  },
+  "EC2.60": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)"
+   ],
+   "title": "VPCs should be configured with an interface endpoint for Systems Manager Incident Manager"
+  },
+  "EC2.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "EBS default encryption should be enabled"
+  },
+  "EC2.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "EC2 instances should use Instance Metadata Service Version 2 (IMDSv2)"
+  },
+  "EC2.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon EC2 instances should not have a public IPv4 address"
+  },
+  "ECR.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "RA-5"
+   ],
+   "title": "ECR private repositories should have image scanning configured"
+  },
+  "ECR.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-8(1)"
+   ],
+   "title": "ECR private repositories should have tag immutability configured"
+  },
+  "ECR.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "ECR repositories should have at least one lifecycle policy configured"
+  },
+  "ECR.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECR public repositories should be tagged"
+  },
+  "ECR.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "ECR repositories should be encrypted with customer managed AWS KMS keys"
+  },
+  "ECS.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "ECS Fargate services should run on the latest Fargate platform version"
+  },
+  "ECS.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "ECS clusters should use Container Insights"
+  },
+  "ECS.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS services should be tagged"
+  },
+  "ECS.14": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS clusters should be tagged"
+  },
+  "ECS.15": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS task definitions should be tagged"
+  },
+  "ECS.16": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS task sets should not automatically assign public IP addresses"
+  },
+  "ECS.17": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6"
+   ],
+   "title": "ECS task definitions should not use host network mode"
+  },
+  "ECS.18": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS Task Definitions should use in-transit encryption for EFS volumes"
+  },
+  "ECS.19": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS capacity providers should have managed termination protection enabled"
+  },
+  "ECS.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "ECS services should not have public IP addresses assigned to them automatically"
+  },
+  "ECS.20": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS Task Definitions should configure non-root users in Linux container definitions"
+  },
+  "ECS.21": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ECS Task Definitions should configure non-administrator users in Windows container definitions"
+  },
+  "ECS.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "ECS task definitions should not share the host's process namespace"
+  },
+  "ECS.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6"
+   ],
+   "title": "ECS containers should run as non-privileged"
+  },
+  "ECS.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6"
+   ],
+   "title": "ECS task definitions should configure containers to be limited to read-only access to root filesystems"
+  },
+  "ECS.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Secrets should not be passed as container environment variables"
+  },
+  "ECS.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-7(8)"
+   ],
+   "title": "ECS task definitions should have a logging configuration"
+  },
+  "EFS.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Elastic File System should be configured to encrypt file data at-rest using AWS KMS"
+  },
+  "EFS.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "Amazon EFS volumes should be in backup plans"
+  },
+  "EFS.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-6(10)"
+   ],
+   "title": "EFS access points should enforce a root directory"
+  },
+  "EFS.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-6(2)"
+   ],
+   "title": "EFS access points should enforce a user identity"
+  },
+  "EFS.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EFS access points should be tagged"
+  },
+  "EFS.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SC-7"
+   ],
+   "title": "EFS mount targets should not be associated with subnets that assign public IP addresses on launch"
+  },
+  "EFS.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EFS file systems should have automatic backups enabled"
+  },
+  "EFS.8": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EFS file systems should be encrypted at rest"
+  },
+  "EKS.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "EKS cluster endpoints should not be publicly accessible"
+  },
+  "EKS.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "EKS clusters should run on a supported Kubernetes version"
+  },
+  "EKS.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EKS clusters should be tagged"
+  },
+  "EKS.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EKS identity provider configurations should be tagged"
+  },
+  "EKS.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(12)",
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "AU-9(7)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "EKS clusters should have audit logging enabled"
+  },
+  "EKS.9": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EKS node groups should run on a supported Kubernetes version"
+  },
+  "ELB.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "Application Load Balancer should be configured to redirect all HTTP requests to HTTPS"
+  },
+  "ELB.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Classic Load Balancer should span multiple Availability Zones"
+  },
+  "ELB.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Application Load Balancer should be configured with defensive or strictest desync mitigation mode"
+  },
+  "ELB.13": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Application, Network and Gateway Load Balancers should span multiple Availability Zones"
+  },
+  "ELB.14": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Classic Load Balancer should be configured with defensive or strictest desync mitigation mode"
+  },
+  "ELB.16": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)"
+   ],
+   "title": "Application Load Balancers should be associated with an AWS WAF web ACL"
+  },
+  "ELB.17": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "Application and Network Load Balancers with listeners should use recommended security policies"
+  },
+  "ELB.18": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Application and Network Load Balancer listeners should use secure protocols to encrypt data in transit"
+  },
+  "ELB.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(5)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "Classic Load Balancers with SSL/HTTPS listeners should use a certificate provided by AWS Certificate Manager"
+  },
+  "ELB.21": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Application and Network Load Balancer target groups should use encrypted health check protocols"
+  },
+  "ELB.22": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "ELB target groups should use encrypted transport protocols"
+  },
+  "ELB.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "Classic Load Balancer listeners should be configured with HTTPS or TLS termination"
+  },
+  "ELB.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SC-7(4)",
+    "SC-8(2)"
+   ],
+   "title": "Application Load Balancer should be configured to drop invalid http headers"
+  },
+  "ELB.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-7(8)"
+   ],
+   "title": "Application and Classic Load Balancers logging should be enabled"
+  },
+  "ELB.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "Application, Gateway, and Network Load Balancers should have deletion protection enabled"
+  },
+  "ELB.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Classic Load Balancers should have connection draining enabled"
+  },
+  "ELB.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "Classic Load Balancers with SSL listeners should use a predefined security policy that has strong AWS Configuration"
+  },
+  "ELB.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Classic Load Balancers should have cross-zone load balancing enabled"
+  },
+  "EMR.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon EMR cluster primary nodes should not have public IP addresses"
+  },
+  "EMR.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon EMR block public access setting should be enabled"
+  },
+  "EMR.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CP-9(8)",
+    "SI-12"
+   ],
+   "title": "Amazon EMR security configurations should be encrypted at rest"
+  },
+  "EMR.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)"
+   ],
+   "title": "Amazon EMR security configurations should be encrypted in transit"
+  },
+  "ES.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Elasticsearch domains should have encryption at-rest enabled"
+  },
+  "ES.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Elasticsearch domains should not be publicly accessible"
+  },
+  "ES.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)"
+   ],
+   "title": "Elasticsearch domains should encrypt data sent between nodes"
+  },
+  "ES.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Elasticsearch domain error logging to CloudWatch Logs should be enabled"
+  },
+  "ES.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Elasticsearch domains should have audit logging enabled"
+  },
+  "ES.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Elasticsearch domains should have at least three data nodes"
+  },
+  "ES.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Elasticsearch domains should be configured with at least three dedicated master nodes"
+  },
+  "ES.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "Connections to Elasticsearch domains should be encrypted using the latest TLS security policy"
+  },
+  "ES.9": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Elasticsearch domains should be tagged"
+  },
+  "ElastiCache.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "ElastiCache (Redis OSS) clusters should have automatic backups enabled"
+  },
+  "ElastiCache.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "ElastiCache clusters should have automatic minor version upgrades enabled"
+  },
+  "ElastiCache.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "ElastiCache replication groups should have automatic failover enabled"
+  },
+  "ElastiCache.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "ElastiCache replication groups should be encrypted at rest"
+  },
+  "ElastiCache.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "ElastiCache replication groups should be encrypted in transit"
+  },
+  "ElastiCache.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "ElastiCache (Redis OSS) replication groups of earlier versions should have Redis OSS AUTH enabled"
+  },
+  "ElastiCache.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(5)"
+   ],
+   "title": "ElastiCache clusters should not use the default subnet group"
+  },
+  "ElasticBeanstalk.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "Elastic Beanstalk environments should have enhanced health reporting enabled"
+  },
+  "ElasticBeanstalk.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "Elastic Beanstalk managed platform updates should be enabled"
+  },
+  "ElasticBeanstalk.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Elastic Beanstalk should stream logs to CloudWatch"
+  },
+  "EventBridge.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "EventBridge event buses should be tagged"
+  },
+  "EventBridge.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6",
+    "AC-6(3)"
+   ],
+   "title": "EventBridge custom event buses should have a resource-based policy attached"
+  },
+  "EventBridge.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "EventBridge global endpoints should have event replication enabled"
+  },
+  "FSx.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "FSx for OpenZFS file systems should be configured to copy tags to backups and volumes"
+  },
+  "FSx.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-8",
+    "CP-9"
+   ],
+   "title": "FSx for Lustre file systems should be configured to copy tags to backups"
+  },
+  "FSx.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "FSx for OpenZFS file systems should be configured for Multi-AZ deployment"
+  },
+  "FSx.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "FSx for NetApp ONTAP file systems should be configured for Multi-AZ deployment"
+  },
+  "FSx.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "FSx for Windows File Server file systems should be configured for Multi-AZ deployment"
+  },
+  "Glue.1": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Glue jobs should be tagged"
+  },
+  "Glue.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Glue machine learning transforms should be encrypted at rest"
+  },
+  "Glue.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "AWS Glue Spark jobs should run on supported versions of AWS Glue"
+  },
+  "GuardDuty.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(12)",
+    "AU-6(1)",
+    "AU-6(5)",
+    "CA-7",
+    "CM-8(3)",
+    "RA-3(4)",
+    "SA-11(1)",
+    "SA-11(6)",
+    "SA-15(2)",
+    "SA-15(8)",
+    "SA-8(19)",
+    "SA-8(21)",
+    "SA-8(25)",
+    "SC-5",
+    "SC-5(1)",
+    "SC-5(3)",
+    "SI-20",
+    "SI-3(8)",
+    "SI-4",
+    "SI-4(1)",
+    "SI-4(13)",
+    "SI-4(2)",
+    "SI-4(22)",
+    "SI-4(25)",
+    "SI-4(4)",
+    "SI-4(5)"
+   ],
+   "title": "GuardDuty should be enabled"
+  },
+  "GuardDuty.10": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty S3 Protection should be enabled"
+  },
+  "GuardDuty.11": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty Runtime Monitoring should be enabled"
+  },
+  "GuardDuty.12": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty ECS Runtime Monitoring should be enabled"
+  },
+  "GuardDuty.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty EC2 Runtime Monitoring should be enabled"
+  },
+  "GuardDuty.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty filters should be tagged"
+  },
+  "GuardDuty.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty IPSets should be tagged"
+  },
+  "GuardDuty.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty detectors should be tagged"
+  },
+  "GuardDuty.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty EKS Audit Log Monitoring should be enabled"
+  },
+  "GuardDuty.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty Lambda Protection should be enabled"
+  },
+  "GuardDuty.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty EKS Runtime Monitoring should be enabled"
+  },
+  "GuardDuty.8": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty Malware Protection for EC2 should be enabled"
+  },
+  "GuardDuty.9": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "GuardDuty RDS Protection should be enabled"
+  },
+  "IAM.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6",
+    "AC-6(10)",
+    "AC-6(2)",
+    "AC-6(3)"
+   ],
+   "title": "IAM policies should not allow full \"*\" administrative privileges"
+  },
+  "IAM.10": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Password policies for IAM users should have strong configurations"
+  },
+  "IAM.11": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure IAM password policy requires at least one uppercase letter"
+  },
+  "IAM.12": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure IAM password policy requires at least one lowercase letter"
+  },
+  "IAM.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure IAM password policy requires at least one symbol"
+  },
+  "IAM.14": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure IAM password policy requires at least one number"
+  },
+  "IAM.15": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure IAM password policy requires minimum password length of 14 or greater"
+  },
+  "IAM.16": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure IAM password policy prevents password reuse"
+  },
+  "IAM.17": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure IAM password policy expires passwords within 90 days or less"
+  },
+  "IAM.18": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Ensure a support role has been created to manage incidents with AWS Support"
+  },
+  "IAM.19": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)",
+    "IA-2(1)",
+    "IA-2(2)",
+    "IA-2(6)",
+    "IA-2(8)"
+   ],
+   "title": "MFA should be enabled for all IAM users"
+  },
+  "IAM.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6",
+    "AC-6(3)"
+   ],
+   "title": "IAM users should not have IAM policies attached"
+  },
+  "IAM.20": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Avoid the use of the root user"
+  },
+  "IAM.21": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6",
+    "AC-6(10)",
+    "AC-6(2)",
+    "AC-6(3)"
+   ],
+   "title": "IAM customer managed policies that you create should not allow wildcard actions for services"
+  },
+  "IAM.22": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "IAM user credentials unused for 45 days should be removed"
+  },
+  "IAM.23": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "IAM Access Analyzer analyzers should be tagged"
+  },
+  "IAM.24": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "IAM roles should be tagged"
+  },
+  "IAM.25": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "IAM users should be tagged"
+  },
+  "IAM.26": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Expired SSL/TLS certificates managed in IAM should be removed"
+  },
+  "IAM.27": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "IAM identities should not have the AWSCloudShellFullAccess policy attached"
+  },
+  "IAM.28": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "IAM Access Analyzer external access analyzer should be enabled"
+  },
+  "IAM.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-2(3)",
+    "AC-3(15)"
+   ],
+   "title": "IAM users' access keys should be rotated every 90 days or less"
+  },
+  "IAM.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6",
+    "AC-6(10)",
+    "AC-6(2)"
+   ],
+   "title": "IAM root user access key should not exist"
+  },
+  "IAM.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)",
+    "IA-2(1)",
+    "IA-2(2)",
+    "IA-2(6)",
+    "IA-2(8)"
+   ],
+   "title": "MFA should be enabled for all IAM users that have a console password"
+  },
+  "IAM.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)",
+    "IA-2(1)",
+    "IA-2(2)",
+    "IA-2(6)",
+    "IA-2(8)"
+   ],
+   "title": "Hardware MFA should be enabled for the root user"
+  },
+  "IAM.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-2(3)",
+    "AC-3(15)",
+    "IA-5(1)"
+   ],
+   "title": "Password policies for IAM users should have strong configurations"
+  },
+  "IAM.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-2(3)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "Unused IAM user credentials should be removed"
+  },
+  "IAM.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)",
+    "IA-2(1)",
+    "IA-2(2)",
+    "IA-2(6)",
+    "IA-2(8)"
+   ],
+   "title": "MFA should be enabled for the root user"
+  },
+  "KMS.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6",
+    "AC-6(3)"
+   ],
+   "title": "IAM customer managed policies should not allow decryption actions on all KMS keys"
+  },
+  "KMS.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6",
+    "AC-6(3)"
+   ],
+   "title": "IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys"
+  },
+  "KMS.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SC-12",
+    "SC-12(2)"
+   ],
+   "title": "AWS KMS keys should not be deleted unintentionally"
+  },
+  "KMS.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SC-12",
+    "SC-12(2)",
+    "SC-28(3)"
+   ],
+   "title": "AWS KMS key rotation should be enabled"
+  },
+  "KMS.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "KMS keys should not be publicly accessible"
+  },
+  "Kinesis.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Kinesis streams should be encrypted at rest"
+  },
+  "Kinesis.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Kinesis streams should be tagged"
+  },
+  "Kinesis.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Kinesis streams should have an adequate data retention period"
+  },
+  "Lambda.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Lambda function policies should prohibit public access"
+  },
+  "Lambda.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "Lambda functions should use supported runtimes"
+  },
+  "Lambda.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Lambda functions should be in a VPC"
+  },
+  "Lambda.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "VPC Lambda functions should operate in multiple Availability Zones"
+  },
+  "Lambda.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Lambda functions should be tagged"
+  },
+  "Lambda.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7"
+   ],
+   "title": "Lambda functions should have AWS X-Ray active tracing enabled"
+  },
+  "MQ.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "SI-4"
+   ],
+   "title": "ActiveMQ brokers should stream audit logs to CloudWatch"
+  },
+  "MQ.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Amazon MQ brokers should be tagged"
+  },
+  "MQ.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "ActiveMQ brokers should use active/standby deployment mode"
+  },
+  "MQ.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "RabbitMQ brokers should use cluster deployment mode"
+  },
+  "MSK.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)"
+   ],
+   "title": "MSK clusters should be encrypted in transit among broker nodes"
+  },
+  "MSK.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "MSK clusters should have enhanced monitoring configured"
+  },
+  "MSK.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "MSK Connect connectors should be encrypted in transit"
+  },
+  "MSK.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "MSK clusters should have public access disabled"
+  },
+  "MSK.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "MSK connectors should have logging enabled"
+  },
+  "MSK.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "MSK clusters should disable unauthenticated access"
+  },
+  "Macie.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "CA-9(1)",
+    "RA-5",
+    "SA-8(19)",
+    "SI-4"
+   ],
+   "title": "Amazon Macie should be enabled"
+  },
+  "Macie.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "CA-9(1)",
+    "RA-5",
+    "SA-8(19)",
+    "SI-4"
+   ],
+   "title": "Macie automated sensitive data discovery should be enabled"
+  },
+  "Neptune.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Neptune DB clusters should be encrypted at rest"
+  },
+  "Neptune.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(1)",
+    "AU-6(3)",
+    "AU-6(4)",
+    "AU-6(5)",
+    "AU-7(1)",
+    "AU-9(7)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-20",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-4(5)",
+    "SI-7(8)"
+   ],
+   "title": "Neptune DB clusters should publish audit logs to CloudWatch Logs"
+  },
+  "Neptune.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Neptune DB cluster snapshots should not be public"
+  },
+  "Neptune.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "Neptune DB clusters should have deletion protection enabled"
+  },
+  "Neptune.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-12"
+   ],
+   "title": "Neptune DB clusters should have automated backups enabled"
+  },
+  "Neptune.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SC-7(18)"
+   ],
+   "title": "Neptune DB cluster snapshots should be encrypted at rest"
+  },
+  "Neptune.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "Neptune DB clusters should have IAM database authentication enabled"
+  },
+  "Neptune.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "Neptune DB clusters should be configured to copy tags to snapshots"
+  },
+  "Neptune.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Neptune DB clusters should be deployed across multiple Availability Zones"
+  },
+  "NetworkFirewall.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "Network Firewall firewalls should be deployed across multiple Availability Zones"
+  },
+  "NetworkFirewall.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "Network Firewall firewalls should have subnet change protection enabled"
+  },
+  "NetworkFirewall.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(12)",
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "AU-9(7)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Network Firewall logging should be enabled"
+  },
+  "NetworkFirewall.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Network Firewall policies should have at least one rule group associated"
+  },
+  "NetworkFirewall.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "The default stateless action for Network Firewall policies should be drop or forward for full packets"
+  },
+  "NetworkFirewall.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "The default stateless action for Network Firewall policies should be drop or forward for fragmented packets"
+  },
+  "NetworkFirewall.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(5)"
+   ],
+   "title": "Stateless Network Firewall rule group should not be empty"
+  },
+  "NetworkFirewall.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Network Firewall firewalls should be tagged"
+  },
+  "NetworkFirewall.8": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Network Firewall firewall policies should be tagged"
+  },
+  "NetworkFirewall.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "Network Firewall firewalls should have deletion protection enabled"
+  },
+  "Opensearch.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SI-7(6)"
+   ],
+   "title": "OpenSearch domains should have encryption at rest enabled"
+  },
+  "Opensearch.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "OpenSearch domains should have the latest software update installed"
+  },
+  "Opensearch.11": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-2",
+    "SC-36",
+    "SC-5",
+    "SI-13"
+   ],
+   "title": "OpenSearch domains should have at least three dedicated primary nodes"
+  },
+  "Opensearch.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "OpenSearch domains should not be publicly accessible"
+  },
+  "Opensearch.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)"
+   ],
+   "title": "OpenSearch domains should encrypt data sent between nodes"
+  },
+  "Opensearch.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "OpenSearch domain error logging to CloudWatch Logs should be enabled"
+  },
+  "Opensearch.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "OpenSearch domains should have audit logging enabled"
+  },
+  "Opensearch.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "OpenSearch domains should have at least three data nodes"
+  },
+  "Opensearch.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-5",
+    "AC-6"
+   ],
+   "title": "OpenSearch domains should have fine-grained access control enabled"
+  },
+  "Opensearch.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "Connections to OpenSearch domains should be encrypted using the latest TLS security policy"
+  },
+  "Opensearch.9": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "OpenSearch domains should be tagged"
+  },
+  "PCA.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "AWS Private CA root certificate authority should be disabled"
+  },
+  "PCA.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Private CA certificate authorities should be tagged"
+  },
+  "RDS.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "RDS snapshot should be private"
+  },
+  "RDS.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "IAM authentication should be configured for RDS instances"
+  },
+  "RDS.11": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "RDS instances should have automatic backups enabled"
+  },
+  "RDS.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "IAM authentication should be configured for RDS clusters"
+  },
+  "RDS.13": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "RDS automatic minor version upgrades should be enabled"
+  },
+  "RDS.14": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SI-13(5)"
+   ],
+   "title": "Amazon Aurora clusters should have backtracking enabled"
+  },
+  "RDS.15": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "RDS DB clusters should be configured for multiple Availability Zones"
+  },
+  "RDS.16": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "Aurora DB clusters should be configured to copy tags to DB snapshots"
+  },
+  "RDS.17": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)"
+   ],
+   "title": "RDS DB instances should be configured to copy tags to snapshots"
+  },
+  "RDS.19": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "Existing RDS event notification subscriptions should be configured for critical cluster events"
+  },
+  "RDS.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(5)"
+   ],
+   "title": "RDS DB Instances should prohibit public access, as determined by the PubliclyAccessible configuration"
+  },
+  "RDS.20": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "Existing RDS event notification subscriptions should be configured for critical database instance events"
+  },
+  "RDS.21": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "An RDS event notifications subscription should be configured for critical database parameter group events"
+  },
+  "RDS.22": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "An RDS event notifications subscription should be configured for critical database security group events"
+  },
+  "RDS.23": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(5)"
+   ],
+   "title": "RDS instances should not use a database engine default port"
+  },
+  "RDS.24": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "RDS Database clusters should use a custom administrator username"
+  },
+  "RDS.25": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "RDS database instances should use a custom administrator username"
+  },
+  "RDS.26": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "RDS DB instances should be protected by a backup plan"
+  },
+  "RDS.27": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "RDS DB clusters should be encrypted at rest"
+  },
+  "RDS.28": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB clusters should be tagged"
+  },
+  "RDS.29": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB cluster snapshots should be tagged"
+  },
+  "RDS.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "RDS DB instances should have encryption at-rest enabled"
+  },
+  "RDS.30": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB instances should be tagged"
+  },
+  "RDS.31": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB security groups should be tagged"
+  },
+  "RDS.32": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB snapshots should be tagged"
+  },
+  "RDS.33": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB subnet groups should be tagged"
+  },
+  "RDS.34": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Aurora MySQL DB clusters should publish audit logs to CloudWatch Logs"
+  },
+  "RDS.35": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "RDS DB clusters should have automatic minor version upgrade enabled"
+  },
+  "RDS.36": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS for PostgreSQL DB instances should publish logs to CloudWatch Logs"
+  },
+  "RDS.37": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Aurora PostgreSQL DB clusters should publish logs to CloudWatch Logs"
+  },
+  "RDS.38": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS for PostgreSQL DB instances should be encrypted in transit"
+  },
+  "RDS.39": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS for MySQL DB instances should be encrypted in transit"
+  },
+  "RDS.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "RDS cluster snapshots and database snapshots should be encrypted at rest"
+  },
+  "RDS.40": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(10)",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "RDS for SQL Server DB instances should publish logs to CloudWatch Logs"
+  },
+  "RDS.41": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS for SQL Server DB instances should be encrypted in transit"
+  },
+  "RDS.42": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(10)",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "RDS for MariaDB DB instances should publish logs to CloudWatch Logs"
+  },
+  "RDS.43": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB proxies should require TLS encryption for connections"
+  },
+  "RDS.44": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS for MariaDB DB instances should be encrypted in transit"
+  },
+  "RDS.45": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Aurora MySQL DB clusters should have audit logging enabled"
+  },
+  "RDS.46": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB instances should not be deployed in public subnets with routes to internet gateways"
+  },
+  "RDS.47": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS for PostgreSQL DB clusters should be configured to copy tags to DB snapshots"
+  },
+  "RDS.48": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS for MySQL DB clusters should be configured to copy tags to DB snapshots"
+  },
+  "RDS.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "SC-36",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "RDS DB instances should be configured with multiple Availability Zones"
+  },
+  "RDS.50": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS DB clusters should have enough backup retention period set"
+  },
+  "RDS.51": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "RDS global clusters should run on a supported Aurora MySQL version"
+  },
+  "RDS.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-2"
+   ],
+   "title": "Enhanced monitoring should be configured for RDS DB instances"
+  },
+  "RDS.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "RDS clusters should have deletion protection enabled"
+  },
+  "RDS.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-3",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "RDS DB instances should have deletion protection enabled"
+  },
+  "RDS.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(10)",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "RDS DB instances should publish logs to CloudWatch Logs"
+  },
+  "Redshift.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon Redshift clusters should prohibit public access"
+  },
+  "Redshift.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SI-7(6)"
+   ],
+   "title": "Redshift clusters should be encrypted at rest"
+  },
+  "Redshift.11": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift clusters should be tagged"
+  },
+  "Redshift.12": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift event notification subscriptions should be tagged"
+  },
+  "Redshift.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift cluster snapshots should be tagged"
+  },
+  "Redshift.14": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift cluster subnet groups should be tagged"
+  },
+  "Redshift.15": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift security groups should allow ingress on the cluster port only from restricted origins"
+  },
+  "Redshift.16": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift cluster subnet groups should have subnets from multiple Availability Zones"
+  },
+  "Redshift.17": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift cluster parameter groups should be tagged"
+  },
+  "Redshift.18": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift clusters should have Multi-AZ deployments enabled"
+  },
+  "Redshift.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)"
+   ],
+   "title": "Connections to Amazon Redshift clusters should be encrypted in transit"
+  },
+  "Redshift.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SC-7(10)",
+    "SI-13(5)"
+   ],
+   "title": "Amazon Redshift clusters should have automatic snapshots enabled"
+  },
+  "Redshift.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Amazon Redshift clusters should have audit logging enabled"
+  },
+  "Redshift.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CP-9",
+    "SC-5(2)",
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "Amazon Redshift should have automatic upgrades to major versions enabled"
+  },
+  "Redshift.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4",
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Redshift clusters should use enhanced VPC routing"
+  },
+  "Redshift.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "Amazon Redshift clusters should not use the default Admin username"
+  },
+  "RedshiftServerless.1": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Amazon Redshift Serverless workgroups should use enhanced VPC routing"
+  },
+  "RedshiftServerless.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Connections to Redshift Serverless workgroups should be required to use SSL"
+  },
+  "RedshiftServerless.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift Serverless workgroups should prohibit public access"
+  },
+  "RedshiftServerless.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Redshift Serverless namespaces should be encrypted with customer managed AWS KMS keys"
+  },
+  "RedshiftServerless.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift Serverless namespaces should not use the default admin username"
+  },
+  "RedshiftServerless.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Redshift Serverless namespaces should export logs to CloudWatch Logs"
+  },
+  "Route53.1": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Route\u00a053 health checks should be tagged"
+  },
+  "Route53.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Route\u00a053 public hosted zones should log DNS queries"
+  },
+  "S3.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "S3 general purpose buckets should have block public access settings enabled"
+  },
+  "S3.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "S3 general purpose buckets with versioning enabled should have Lifecycle configurations"
+  },
+  "S3.11": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-7",
+    "SI-3(8)",
+    "SI-4",
+    "SI-4(4)"
+   ],
+   "title": "S3 general purpose buckets should have event notifications enabled"
+  },
+  "S3.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6"
+   ],
+   "title": "ACLs should not be used to manage user access to S3 general purpose buckets"
+  },
+  "S3.13": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "S3 general purpose buckets should have Lifecycle configurations"
+  },
+  "S3.14": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9(2)",
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-5(2)",
+    "SI-12",
+    "SI-13(5)"
+   ],
+   "title": "S3 general purpose buckets should have versioning enabled"
+  },
+  "S3.15": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-6(2)"
+   ],
+   "title": "S3 general purpose buckets should have Object Lock enabled"
+  },
+  "S3.17": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "S3 general purpose buckets should be encrypted at rest with AWS KMS keys"
+  },
+  "S3.19": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "S3 access points should have block public access settings enabled"
+  },
+  "S3.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "S3 general purpose buckets should block public read access"
+  },
+  "S3.20": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-3",
+    "SC-5(2)"
+   ],
+   "title": "S3 general purpose buckets should have MFA delete enabled"
+  },
+  "S3.22": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "S3 general purpose buckets should log object-level write events"
+  },
+  "S3.23": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "S3 general purpose buckets should log object-level read events"
+  },
+  "S3.24": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "S3 Multi-Region Access Points should have block public access settings enabled"
+  },
+  "S3.25": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "S3 directory buckets should have lifecycle configurations"
+  },
+  "S3.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "S3 general purpose buckets should block public write access"
+  },
+  "S3.5": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-17(2)",
+    "AC-4",
+    "IA-5(1)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-23",
+    "SC-23(3)",
+    "SC-7(4)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SI-7(6)"
+   ],
+   "title": "S3 general purpose buckets should require requests to use TLS"
+  },
+  "S3.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "S3 general purpose bucket policies should restrict access to other AWS accounts"
+  },
+  "S3.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9(2)",
+    "CP-10",
+    "CP-6",
+    "CP-6(1)",
+    "CP-6(2)",
+    "CP-9",
+    "SC-36(2)",
+    "SC-5(2)",
+    "SI-13(5)"
+   ],
+   "title": "S3 general purpose buckets should use cross-Region replication"
+  },
+  "S3.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "S3 general purpose buckets should block public access"
+  },
+  "S3.9": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "S3 general purpose buckets should have server access logging enabled"
+  },
+  "SNS.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "SNS topics should be encrypted at-rest using AWS KMS"
+  },
+  "SNS.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SNS topics should be tagged"
+  },
+  "SNS.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SNS topic access policies should not allow public access"
+  },
+  "SQS.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "Amazon SQS queues should be encrypted at rest"
+  },
+  "SQS.2": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SQS queues should be tagged"
+  },
+  "SQS.3": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SQS queue access policies should not allow public access"
+  },
+  "SSM.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-8",
+    "CM-8(1)",
+    "CM-8(2)",
+    "CM-8(3)",
+    "SA-15(2)",
+    "SA-15(8)",
+    "SA-3",
+    "SI-2(3)"
+   ],
+   "title": "Amazon EC2 instances should be managed by AWS Systems Manager"
+  },
+  "SSM.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-8(3)",
+    "SI-2",
+    "SI-2(2)",
+    "SI-2(3)",
+    "SI-2(4)",
+    "SI-2(5)"
+   ],
+   "title": "Amazon EC2 instances managed by Systems Manager should have a patch compliance status of COMPLIANT after a patch installation"
+  },
+  "SSM.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2",
+    "CM-2(2)",
+    "CM-8",
+    "CM-8(1)",
+    "CM-8(3)",
+    "SI-2(3)"
+   ],
+   "title": "Amazon EC2 instances managed by Systems Manager should have an association compliance status of COMPLIANT"
+  },
+  "SSM.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "SSM documents should not be public"
+  },
+  "SSM.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SSM documents should be tagged"
+  },
+  "SSM.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SSM Automation should have CloudWatch logging enabled"
+  },
+  "SSM.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SSM documents should have the block public sharing setting enabled"
+  },
+  "SageMaker.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "Amazon SageMaker notebook instances should not have direct internet access"
+  },
+  "SageMaker.10": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker model explainability job definitions should have inter-container traffic encryption enabled"
+  },
+  "SageMaker.11": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker data quality job definitions should have network isolation enabled"
+  },
+  "SageMaker.12": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker model bias job definitions should have network isolation enabled"
+  },
+  "SageMaker.13": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker model quality job definitions should have inter-container traffic encryption enabled"
+  },
+  "SageMaker.14": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker monitoring schedules should have network isolation enabled"
+  },
+  "SageMaker.15": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker model bias job definitions should have inter-container traffic encryption enabled"
+  },
+  "SageMaker.16": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker models should use private registry in VPC for primary containers"
+  },
+  "SageMaker.17": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker feature group offline stores should be encrypted with AWS KMS keys"
+  },
+  "SageMaker.18": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "SageMaker feature group online stores with standard storage should be encrypted with AWS KMS keys"
+  },
+  "SageMaker.19": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker models should use private registry in VPC for multi-container inference pipelines"
+  },
+  "SageMaker.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-21",
+    "AC-3",
+    "AC-3(7)",
+    "AC-4",
+    "AC-4(21)",
+    "AC-6",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(20)",
+    "SC-7(21)",
+    "SC-7(3)",
+    "SC-7(4)",
+    "SC-7(9)"
+   ],
+   "title": "SageMaker notebook instances should be launched in a custom VPC"
+  },
+  "SageMaker.20": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker model explainability job definitions should have network isolation enabled"
+  },
+  "SageMaker.21": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "SageMaker notebook instances should be encrypted with customer managed AWS KMS keys"
+  },
+  "SageMaker.22": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker monitoring schedules should have inter-container traffic encryption enabled"
+  },
+  "SageMaker.23": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "SageMaker inference experiments should have instance storage volume encrypted with customer managed AWS KMS keys"
+  },
+  "SageMaker.24": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AU-9",
+    "CA-9(1)",
+    "CM-3(6)",
+    "SC-12(2)",
+    "SC-13",
+    "SC-28",
+    "SC-28(1)",
+    "SC-7(10)",
+    "SI-7(6)"
+   ],
+   "title": "SageMaker inference experiments should have data storage encrypted with customer managed AWS KMS keys"
+  },
+  "SageMaker.25": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker model quality job definitions should have network isolation enabled"
+  },
+  "SageMaker.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)",
+    "AC-3(7)",
+    "AC-6",
+    "AC-6(10)",
+    "AC-6(2)"
+   ],
+   "title": "Users should not have root access to SageMaker notebook instances"
+  },
+  "SageMaker.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CP-10",
+    "SA-13",
+    "SC-36",
+    "SC-5"
+   ],
+   "title": "SageMaker endpoint production variants should have an initial instance count greater than 1"
+  },
+  "SageMaker.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker models should have network isolation enabled"
+  },
+  "SageMaker.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker app image configurations should be tagged"
+  },
+  "SageMaker.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker images should be tagged"
+  },
+  "SageMaker.8": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker notebook instances should run on supported platforms"
+  },
+  "SageMaker.9": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "SageMaker data quality job definitions should have inter-container traffic encryption enabled"
+  },
+  "SecretsManager.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)"
+   ],
+   "title": "Secrets Manager secrets should have automatic rotation enabled"
+  },
+  "SecretsManager.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)"
+   ],
+   "title": "Secrets Manager secrets configured with automatic rotation should rotate successfully"
+  },
+  "SecretsManager.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)"
+   ],
+   "title": "Remove unused Secrets Manager secrets"
+  },
+  "SecretsManager.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(1)",
+    "AC-3(15)"
+   ],
+   "title": "Secrets Manager secrets should be rotated within a specified number of days"
+  },
+  "SecretsManager.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Secrets Manager secrets should be tagged"
+  },
+  "ServiceCatalog.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-3",
+    "AC-4",
+    "AC-6",
+    "CM-8",
+    "SC-7"
+   ],
+   "title": "Service Catalog portfolios should be shared within an AWS organization only"
+  },
+  "Transfer.1": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "AWS Transfer Family workflows should be tagged"
+  },
+  "Transfer.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CM-7",
+    "IA-5",
+    "SC-8"
+   ],
+   "title": "Transfer Family servers should not use FTP protocol for endpoint connection"
+  },
+  "Transfer.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-2(12)",
+    "AC-2(4)",
+    "AC-4(26)",
+    "AC-6(9)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "AU-9(7)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-3(8)",
+    "SI-4",
+    "SI-4(20)",
+    "SI-7(8)"
+   ],
+   "title": "Transfer Family connectors should have logging enabled"
+  },
+  "Transfer.4": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Transfer Family agreements should be tagged"
+  },
+  "Transfer.5": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Transfer Family certificates should be tagged"
+  },
+  "Transfer.6": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Transfer Family connectors should be tagged"
+  },
+  "Transfer.7": {
+   "in_nist_standard": false,
+   "nist80053r5": [],
+   "title": "Transfer Family profiles should be tagged"
+  },
+  "WAF.1": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(9)",
+    "SI-7(8)"
+   ],
+   "title": "AWS WAF Classic Global Web ACL logging should be enabled"
+  },
+  "WAF.10": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "AWS WAF web ACLs should have at least one rule or rule group"
+  },
+  "WAF.11": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(10)",
+    "SC-7(9)",
+    "SI-7(8)"
+   ],
+   "title": "AWS WAF web ACL logging should be enabled"
+  },
+  "WAF.12": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(26)",
+    "AU-10",
+    "AU-12",
+    "AU-2",
+    "AU-3",
+    "AU-6(3)",
+    "AU-6(4)",
+    "CA-7",
+    "SC-7(10)",
+    "SC-7(9)",
+    "SI-7(8)"
+   ],
+   "title": "AWS WAF rules should have CloudWatch metrics enabled"
+  },
+  "WAF.2": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)"
+   ],
+   "title": "AWS WAF Classic Regional rules should have at least one condition"
+  },
+  "WAF.3": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)"
+   ],
+   "title": "AWS WAF Classic Regional rule groups should have at least one rule"
+  },
+  "WAF.4": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "AWS WAF Classic Regional web ACLs should have at least one rule or rule group"
+  },
+  "WAF.6": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "AWS WAF Classic global rules should have at least one condition"
+  },
+  "WAF.7": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "CA-9(1)",
+    "CM-2"
+   ],
+   "title": "AWS WAF Classic global rule groups should have at least one rule"
+  },
+  "WAF.8": {
+   "in_nist_standard": true,
+   "nist80053r5": [
+    "AC-4(21)",
+    "SC-7",
+    "SC-7(11)",
+    "SC-7(16)",
+    "SC-7(21)"
+   ],
+   "title": "AWS WAF Classic global web ACLs should have at least one rule or rule group"
+  }
+ },
+ "source": "https://docs.aws.amazon.com/securityhub/latest/userguide/standards-reference-nist-800-53.html and the per-service *-controls.html pages"
+}

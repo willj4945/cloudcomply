@@ -12,6 +12,7 @@ exclude_docs: |
   iam-escalation/
   cloud-coverage/
   stig-srg/
+  lab/
   requirements.txt
 
 theme:

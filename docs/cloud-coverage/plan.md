@@ -1,8 +1,9 @@
 # Full cloud coverage: plan
 
-> **Status:** Strategy decided (2026-12-07, see [Decisions](#decisions)). Nothing is built yet.
-> Next step: Phase 0 recon. Then roadmap #6 (the JSON format lock) and STIG/SRG Phases 1–2 land
-> before Phase 1 (see the Order decision).
+> **Status:** Strategy decided (2026-12-07, see [Decisions](#decisions)). Phase 0 recon done
+> (2026-12-08, see [phase0-recon.md](phase0-recon.md)), with items left for Phase 1 listed there.
+> Next: roadmap #6 (the JSON format lock) and STIG/SRG Phases 1–2, then Phase 1 here (see the
+> Order decision). Nothing is built yet.
 > Internal planning doc, excluded from the docs site.
 >
 > Work phase by phase. Record decisions and phase completion here as they happen.
@@ -68,7 +69,7 @@ row has one of these dispositions:
 
 | Source | Role | Who runs it |
 |---|---|---|
-| **Prowler output** (new, Phase 1) | **Main source of breadth.** All of Prowler's AWS and Kubernetes checks, plus other clouds as a bonus, mapped to controls through Prowler's own NIST 800-53 r5 mapping. | The user runs Prowler (pip or container; CloudShell works) and gives cloudcomply the OCSF JSON file |
+| **Prowler output** (new, Phase 1) | **Main source of breadth.** All of Prowler's AWS and Kubernetes checks, plus other clouds as a bonus, mapped to controls through a crosswalk cloudcomply maintains. Prowler's own NIST mapping covers only 15% of its AWS checks (Phase 0). | The user runs Prowler (pip or container; CloudShell works) and gives cloudcomply the OCSF JSON file |
 | **Security Hub** (exists) | Org-wide view of AWS's own evaluated NIST controls | Already enabled in many orgs |
 | **Built-in checks** (new, Phases 3–5) | A short, fixed list. Works when neither of the other two is available, and has mappings whose provenance we control. | cloudcomply itself, through the assessor role |
 
@@ -122,10 +123,19 @@ All 13 layers are covered. The **Coverage** column says how.
 
 - **Package:** `internal/ingest/prowler`, with no AWS SDK dependency. It parses Prowler's OCSF
   JSON into `CheckResult`s.
-- **Controls:** taken from Prowler's NIST 800-53 r5 compliance mapping for each provider, as
-  extracted in Phase 0.
-- **Statuses:** `PASS` becomes `PASSED` and `FAIL` becomes `FAILED`. For `MANUAL` and `MUTED`, the
-  status is chosen in Phase 0. `MANUAL` is never counted as a pass.
+- **Controls:** from the crosswalk, keyed by Prowler check ID. Phase 0 found that only 221 of
+  687 AWS checks map precisely to 800-53, through Prowler's Rev 5 mapping or through the Security
+  Hub control Prowler maps them to. Kubernetes checks have no 800-53 mapping in Prowler at all.
+  Phase 1 loads the 221 precise mappings (`Source` = published, citing Prowler or AWS Security
+  Hub). Further checks are mapped by review, critical and high severity first, using the
+  FedRAMP 20x KSI candidates in `parity.csv`, and recorded as `cloudcomply-interpretation`.
+  Results with no mapping follow D10.
+- **Statuses:** `PASS` becomes `PASSED` and `FAIL` becomes `FAILED`. `MANUAL` becomes
+  `NOT_REVIEWED` if STIG/SRG D3 adds that status, otherwise `ERROR`; it is never counted as a
+  pass. A muted finding (OCSF `status` = `Suppressed`) keeps its underlying status, with the
+  muting recorded in `Detail`.
+- **Sensitive data:** the OCSF `resources[].data` field holds resource configuration. It is
+  never printed or stored.
 - **Impact level:** comes from the crosswalk when the check has an entry. Otherwise it falls back
   to IL2, as live Security Hub results do today, and the result is flagged as defaulted.
 - **Kubernetes results:** use the same adapter with Prowler's Kubernetes provider. Each
@@ -166,7 +176,7 @@ is measured in Phase 0 against the budget set in D5.
 
 | Step | Deliverable | Notes |
 |---|---|---|
-| **0 · Recon** | `phase0-recon.md`: pin a Prowler release; count checks per provider; extract its NIST 800-53 r5 mappings (AWS, Kubernetes); compare with Security Hub's NIST standard controls; capture sample OCSF output (AWS and Kubernetes) and choose the `MANUAL`/`MUTED` statuses; measure binary size for the ~15 SDK modules. Seed `parity.csv` with a script run against the pinned tag (never at build time), every row `ingest` or `securityhub` by default. Re-verify the Prowler figures quoted in this plan. | Documents only, no product code |
+| **0 · Recon** ✅ done 2026-12-08 | [`phase0-recon.md`](phase0-recon.md): pin a Prowler release; count checks per provider; extract its NIST 800-53 r5 mappings (AWS, Kubernetes); compare with Security Hub's NIST standard controls; capture sample OCSF output (AWS and Kubernetes) and choose the `MANUAL`/`MUTED` statuses; measure binary size for the ~15 SDK modules. Seed `parity.csv` with a script run against the pinned tag (never at build time), every row `ingest` or `securityhub` by default. Re-verify the Prowler figures quoted in this plan. | Documents only, no product code |
 | **Roadmap #6 · lock the JSON format** | Versioned `report nist` JSON; per-result output (`--detail`, `source`) defined as additive | Must come before Phase 1, because reading in results is the first source not owned by AWS |
 | **[STIG/SRG](../stig-srg/plan.md) Phases 1–2** | Framework lenses, then attestations and inheritance | Comes before Phase 1 here (STIG/SRG D1) |
 | **1 · Read Prowler's output** | `internal/ingest/prowler`, merging (D3), `--prowler`, demo fixture, Kubernetes results, optional Security Hub product filter, docs (`cli.md`, `json-schema.md`, a new "Using Prowler results" page) | Covers almost all of the breadth on its own |
@@ -218,8 +228,9 @@ and triage only the new rows that might meet the criteria.
 
 | # | Question | Recommendation | Blocks |
 |---|---|---|---|
-| D3 | Which source wins when sources overlap | Built-in, then Security Hub, then Prowler, matched through `References`. On a status conflict, the worse status wins and the conflict is recorded in `Detail`. | Phase 1 |
-| D5 | Binary size budget | Set it from the Phase 0 measurements. Proposed ceiling: 60 MB uncompressed. | Phase 2 |
+| D3 | Which source wins when sources overlap | Built-in, then Security Hub, then Prowler, matched through `References`. Phase 0 confirmed an exact key for 204 Prowler checks: the Security Hub control ID they map to, which matches Security Hub's `SecurityControlId`. On a status conflict, the worse status wins and the conflict is recorded in `Detail`. | Phase 1 |
+| D5 | Binary size budget | 40 MB uncompressed, enforced by a CI check. Phase 0 measured 14.6 MB today and about 25 MB with the built-in checks' SDK clients and operations. | Phase 2 |
+| D10 | Prowler results whose check has no 800-53 mapping (188 AWS checks have no route at all; 278 more have only KSI candidates) | Show them in the detail view and the JSON per-result output as "unmapped, not scored", counted on the dashboard. Never score a guessed mapping. Map them through review over time. | Phase 1 |
 | D6 | Frameworks beyond NIST 800-53 and impact levels | Derive FedRAMP and SRG baseline membership from the 800-53 control ID. CIS, FSBP and Prowler IDs are stored as `References` only and not scored. | Phase 2 |
 | D7 | How scheduled runs get Prowler results | Prefer reading Prowler results already sent to Security Hub. Otherwise a Fargate task runs Prowler and then cloudcomply. Decide after the Phase 2 timed scan. | Roadmap #7 |
 | D8 | Reusing Prowler metadata (Apache-2.0) | Allowed with attribution in `NOTICE`. Use it for the parity sheet and the control mapping of results read in. Built-in checks keep their own provenance and cite Prowler or CIS where a mapping is taken from them. | Phase 0 |
