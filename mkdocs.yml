@@ -72,6 +72,7 @@ nav:
   - AWS setup:
       - Prerequisites: aws/prerequisites.md
       - IAM permissions: aws/permissions.md
+      - Costs: aws/costs.md
   - Concepts:
       - How findings are scored: concepts/scoring.md
       - NIST 800-53 and RMF: concepts/nist-rmf.md

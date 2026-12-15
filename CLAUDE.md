@@ -67,7 +67,7 @@ type Finding struct {
 
 ### Documentation
 
-User-facing docs are an MkDocs Material site in `docs/` (config: `mkdocs.yml`), published to https://willj4945.github.io/cloudcomply/ by `.github/workflows/docs.yml`. Any change to commands, flags, output fields, or AWS API calls must update the matching page (`docs/usage/cli.md`, `docs/usage/json-schema.md`, `docs/aws/permissions.md`). `docs/ai-controls/`, `docs/iam-escalation/`, `docs/cloud-coverage/`, `docs/stig-srg/` and `docs/lab/` are internal planning and are excluded from the site.
+User-facing docs are an MkDocs Material site in `docs/` (config: `mkdocs.yml`), published to https://willj4945.github.io/cloudcomply/ by `.github/workflows/docs.yml`. Any change to commands, flags, output fields, or AWS API calls must update the matching page (`docs/usage/cli.md`, `docs/usage/json-schema.md`, `docs/aws/permissions.md`, and `docs/aws/costs.md` for any new service or paid API). `docs/ai-controls/`, `docs/iam-escalation/`, `docs/cloud-coverage/`, `docs/stig-srg/` and `docs/lab/` are internal planning and are excluded from the site.
 
 ## Common Commands
 

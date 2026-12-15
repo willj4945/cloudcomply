@@ -2,6 +2,9 @@
 
 cloudcomply reads findings that **AWS Security Hub** has already evaluated. Before your first live run, check the following.
 
+!!! info "Cost"
+    cloudcomply's own API calls are free, but Security Hub CSPM and the AWS Config recording it depends on are billed per account and region. See [AWS costs](costs.md) to estimate them before you enable anything.
+
 ## 1. Security Hub is enabled
 
 Enable Security Hub in the account and region you'll query. For organizations, use [Security Hub's Organizations integration](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-accounts-orgs.html) and designate a **delegated administrator** account, usually a dedicated Security Tooling or Audit account.

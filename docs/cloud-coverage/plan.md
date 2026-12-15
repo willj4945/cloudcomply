@@ -96,6 +96,12 @@ A check is built in only if at least one of these holds, and its parity-sheet ro
 Adding to the list means a change to this plan that names the criterion. Breadth on its own
 doesn't qualify.
 
+**Cost gate (applies to every built-in check, in addition to the criteria above).** A built-in check
+calls only read APIs that AWS doesn't charge for per request, and never enables a service, creates a
+resource or turns on recording. A check that needs a paid API (for example Access Analyzer
+`CheckNoNewAccess` / `CheckAccessNotGranted`, or Cost Explorer) ships off by default behind an
+explicit flag, and its cost driver is added to [`docs/aws/costs.md`](../aws/costs.md) in the same change.
+
 ## Domain map
 
 All 13 layers are covered. The **Coverage** column says how.
