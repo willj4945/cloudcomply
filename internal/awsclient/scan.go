@@ -48,6 +48,30 @@ type Collector interface {
 	Collect(ctx context.Context, t Target) []nist.CheckResult
 }
 
+// Scope says how often Scan runs a collector within one account.
+type Scope int
+
+const (
+	// ScopeRegion runs the collector once per account × region (default).
+	ScopeRegion Scope = iota
+	// ScopeAccount runs the collector once per account, for global services
+	// such as IAM whose data is identical from every regional endpoint.
+	ScopeAccount
+)
+
+// Scoped is implemented by collectors that aren't per-region. Collectors
+// that don't implement it are ScopeRegion.
+type Scoped interface {
+	Scope() Scope
+}
+
+func scopeOf(c Collector) Scope {
+	if s, ok := c.(Scoped); ok {
+		return s.Scope()
+	}
+	return ScopeRegion
+}
+
 // ScanOptions controls account/region fan-out. Zero values select defaults.
 type ScanOptions struct {
 	RoleName    string        // role assumed in non-caller accounts
@@ -169,7 +193,7 @@ func scan(ctx context.Context, d scanDeps, collectors []Collector, opts ScanOpti
 	var (
 		mu      sync.Mutex
 		results []nist.CheckResult
-		targets []Target
+		targets = map[string][]Target{}
 	)
 	emit := func(rs ...nist.CheckResult) {
 		mu.Lock()
@@ -187,7 +211,7 @@ func scan(ctx context.Context, d scanDeps, collectors []Collector, opts ScanOpti
 			return
 		}
 		mu.Lock()
-		targets = append(targets, ts...)
+		targets[acct] = ts
 		mu.Unlock()
 	})
 
@@ -196,9 +220,19 @@ func scan(ctx context.Context, d scanDeps, collectors []Collector, opts ScanOpti
 		t   Target
 	}
 	var jobs []job
-	for _, t := range targets {
+	for _, acct := range accounts {
+		ts := targets[acct]
+		if len(ts) == 0 {
+			continue
+		}
 		for _, col := range collectors {
-			jobs = append(jobs, job{col, t})
+			if scopeOf(col) == ScopeAccount {
+				jobs = append(jobs, job{col, accountTarget(ts, d.base.Region)})
+				continue
+			}
+			for _, t := range ts {
+				jobs = append(jobs, job{col, t})
+			}
 		}
 	}
 	forEach(len(jobs), opts.Concurrency, func(i int) {
@@ -218,6 +252,22 @@ func scan(ctx context.Context, d scanDeps, collectors []Collector, opts ScanOpti
 		return a.CheckID < b.CheckID
 	})
 	return results, nil
+}
+
+// accountTarget picks the one target an account-scoped collector runs
+// against: the caller's configured region when the account has it enabled,
+// otherwise the lowest-sorting region, so the choice is deterministic.
+func accountTarget(ts []Target, preferred string) Target {
+	best := ts[0]
+	for _, t := range ts {
+		if t.Region == preferred {
+			return t
+		}
+		if t.Region < best.Region {
+			best = t
+		}
+	}
+	return best
 }
 
 // resolveAccount returns one Target per region for an account, assuming the

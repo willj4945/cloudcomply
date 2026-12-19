@@ -1,0 +1,120 @@
+{
+  "account": "111122223333",
+  "admins": [
+    "arn:aws-us-gov:iam::111122223333:role/OrgAdmin",
+    "arn:aws-us-gov:iam::111122223333:role/lambda-admin-exec",
+    "arn:aws-us-gov:iam::111122223333:role/ml-training-exec",
+    "arn:aws-us-gov:iam::111122223333:user/breakglass-admin"
+  ],
+  "paths": [
+    {
+      "source": "arn:aws-us-gov:iam::111122223333:role/ci-deployer",
+      "target": "arn:aws-us-gov:iam::111122223333:role/lambda-admin-exec",
+      "steps": [
+        {
+          "technique": "PASSROLE-LAMBDA",
+          "actor": "arn:aws-us-gov:iam::111122223333:role/ci-deployer",
+          "target": "arn:aws-us-gov:iam::111122223333:role/lambda-admin-exec",
+          "actions": [
+            "iam:PassRole",
+            "lambda:CreateFunction",
+            "lambda:InvokeFunction"
+          ],
+          "confidence": "allow"
+        }
+      ],
+      "confidence": "allow"
+    },
+    {
+      "source": "arn:aws-us-gov:iam::111122223333:role/support-role",
+      "target": "arn:aws-us-gov:iam::111122223333:role/OrgAdmin",
+      "steps": [
+        {
+          "technique": "IAM-UPDATE-ASSUME-ROLE-POLICY",
+          "actor": "arn:aws-us-gov:iam::111122223333:role/support-role",
+          "target": "arn:aws-us-gov:iam::111122223333:role/OrgAdmin",
+          "actions": [
+            "iam:UpdateAssumeRolePolicy"
+          ],
+          "confidence": "allow"
+        }
+      ],
+      "confidence": "allow"
+    },
+    {
+      "source": "arn:aws-us-gov:iam::111122223333:user/audit-reader",
+      "target": "arn:aws-us-gov:iam::111122223333:user/audit-reader",
+      "steps": [
+        {
+          "technique": "IAM-ATTACH-POLICY",
+          "actor": "arn:aws-us-gov:iam::111122223333:user/audit-reader",
+          "target": "arn:aws-us-gov:iam::111122223333:user/audit-reader",
+          "actions": [
+            "iam:AttachUserPolicy"
+          ],
+          "confidence": "conditional"
+        }
+      ],
+      "confidence": "conditional"
+    },
+    {
+      "source": "arn:aws-us-gov:iam::111122223333:user/contractor-carol",
+      "target": "arn:aws-us-gov:iam::111122223333:user/contractor-carol",
+      "steps": [
+        {
+          "technique": "IAM-ADD-USER-TO-GROUP",
+          "actor": "arn:aws-us-gov:iam::111122223333:user/contractor-carol",
+          "target": "arn:aws-us-gov:iam::111122223333:user/contractor-carol",
+          "resource": "arn:aws-us-gov:iam::111122223333:group/Administrators",
+          "actions": [
+            "iam:AddUserToGroup"
+          ],
+          "confidence": "allow"
+        }
+      ],
+      "confidence": "allow"
+    },
+    {
+      "source": "arn:aws-us-gov:iam::111122223333:user/dev-alice",
+      "target": "arn:aws-us-gov:iam::111122223333:user/dev-alice",
+      "steps": [
+        {
+          "technique": "IAM-CREATE-POLICY-VERSION",
+          "actor": "arn:aws-us-gov:iam::111122223333:user/dev-alice",
+          "target": "arn:aws-us-gov:iam::111122223333:user/dev-alice",
+          "resource": "arn:aws-us-gov:iam::111122223333:policy/DevToolsPolicy",
+          "actions": [
+            "iam:CreatePolicyVersion"
+          ],
+          "confidence": "allow"
+        }
+      ],
+      "confidence": "allow"
+    },
+    {
+      "source": "arn:aws-us-gov:iam::111122223333:user/support-bob",
+      "target": "arn:aws-us-gov:iam::111122223333:role/OrgAdmin",
+      "steps": [
+        {
+          "technique": "STS-ASSUME-ROLE",
+          "actor": "arn:aws-us-gov:iam::111122223333:user/support-bob",
+          "target": "arn:aws-us-gov:iam::111122223333:role/support-role",
+          "actions": [
+            "sts:AssumeRole"
+          ],
+          "confidence": "allow"
+        },
+        {
+          "technique": "IAM-UPDATE-ASSUME-ROLE-POLICY",
+          "actor": "arn:aws-us-gov:iam::111122223333:role/support-role",
+          "target": "arn:aws-us-gov:iam::111122223333:role/OrgAdmin",
+          "actions": [
+            "iam:UpdateAssumeRolePolicy"
+          ],
+          "confidence": "allow"
+        }
+      ],
+      "confidence": "allow"
+    }
+  ]
+}

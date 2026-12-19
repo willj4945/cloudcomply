@@ -9,7 +9,7 @@ NIST AI RMF 1.0, and the OWASP LLM Top 10.
 > implement all three controls in one pass.
 
 > **Status:** Phase 0 complete — see [phase0-recon.md](phase0-recon.md). Phase 1a merged;
-> Phase 1b implemented (in review). D1–D3 decided; D4–D7 open — see
+> Phase 1b merged (#25). D1–D3 decided; D4–D7 open — see
 > [Open decisions](#open-decisions). D7 (build vs. consume Prowler) should be settled before
 > Phase 2 — see [prowler-comparison.md](prowler-comparison.md). Next up: Phase 2 (AU-12), blocked on D4 for checks 01/02.
 
@@ -116,7 +116,7 @@ Original scope:
   additive, the `status` enum only grows. The schema isn't locked yet (CLAUDE.md roadmap item 6),
   so this is the cheapest time to make the change.
 
-### 1b. Execution layer — implemented
+### 1b. Execution layer — merged (#25)
 
 As built (`internal/awsclient/scan.go`, `errors.go`; `deploy/`):
 
@@ -133,6 +133,10 @@ As built (`internal/awsclient/scan.go`, `errors.go`; `deploy/`):
   call into results with `ResultsForError`, which uses `ClassifyError`: access denied → `ERROR`
   naming `Service:Operation`; no DNS record for the regional endpoint → `NOT_APPLICABLE`; anything
   else → `ERROR`. Results get controls and IL from the crosswalk.
+- A collector for a global service (IAM, e.g. Phase 5's AC-6 checks) also implements
+  `Scoped` and returns `ScopeAccount`. It then runs once per account, against the caller's region
+  when the account has it enabled, rather than once per region. This was added by
+  [IAM escalation](../iam-escalation/plan.md) Phase 0a.
 - Test pattern: `scanDeps` function fakes for the fan-out, scrubbed JSON fixtures under
   `internal/awsclient/testdata/` decoded into SDK output types, `apiError(...)` building
   `smithy.OperationError{GenericAPIError}`. Tests run under `-race`.
@@ -315,7 +319,7 @@ passes tests and produces correct output against a real account.
 |---|---|---|---|
 | 0 | Reconnaissance report | 1 session | ✅ done |
 | 1a | Result + mapping model (statuses, crosswalk, scoring, SH adapter) | 1–2 sessions | ✅ merged (#16) |
-| 1b | Execution layer (account/region fan-out, timeouts, partial results, test pattern) | ~1 weekend | ✅ implemented (in review) |
+| 1b | Execution layer (account/region fan-out, timeouts, partial results, test pattern) | ~1 weekend | ✅ merged (#25) |
 | 2 | AU-12 checks (first native check) + tests | 1 session for 01/02; 03/04 after their decisions | Bedrock N/A detection; retention source |
 | 3 | TUI rendering for AI workload results + finding detail pane | 1–2 sessions | TUI placement decision |
 | 4 | SC-7 checks + tests (after Security Hub overlap review) | 1 weekend | — |
