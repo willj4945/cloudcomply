@@ -127,6 +127,10 @@ Plan for native AU-12 / SC-7 / AC-6 checks on Bedrock and SageMaker, mapped to N
 
 Per-account IAM escalation-path analysis (pure `internal/iampath` engine, `cloudcomply iam paths`, AC-6 results in `report nist`): [docs/iam-escalation/plan.md](docs/iam-escalation/plan.md). Same rules as the AI track — work it phase by phase and record decisions and phase completion in the plan. Its Phase 0b (wiring `Scan` into `cmd/fetch.go`) is shared with AI Phase 2; do it once.
 
+### Identity access paths (separate track)
+
+Who can reach which privileges in which account, from Entra ID through IAM Identity Center to the IAM role and what `iampath` says that role can become. It's delivered as AC-2/AC-5/AC-6 findings, a CSV/JSON access-review inventory (`cloudcomply iam access`) and a filtered Mermaid/DOT export, not a visual tool: [docs/identity-paths/plan.md](docs/identity-paths/plan.md). It builds on the IAM escalation track (reuses its IAM snapshot and `iampath.Result`, joined by role ARN), so its Phase 2 needs iam-escalation Phase 2. Same rules as the other tracks.
+
 ### Full cloud coverage (separate track)
 
 Cover everything Prowler checks across AWS, containers and Kubernetes by reading in Prowler's OCSF output (plus Security Hub), and spend native effort on compliance depth, not check count: [docs/cloud-coverage/plan.md](docs/cloud-coverage/plan.md). Built-in checks are a short fixed list (foundations, data protection, EKS via the AWS API) admitted only through the plan's criteria; in-cluster Kubernetes and other clouds are read-in only. Order: roadmap #6, STIG/SRG Phases 1–2, Prowler ingest, roadmap #2, then the data/checks split (which absorbs the shared Phase 0b). Same rules as the other tracks.
